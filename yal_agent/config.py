@@ -3,8 +3,13 @@ import os
 
 load_dotenv()
 
-MODEL = "google/gemma-4-12B-it"
+# OpenRouter configuration
+MODEL = "openrouter/free"
 
+OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
+OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY")
+
+# Existing company vLLM configuration (kept for later)
 VLLM_BASE_URL = os.getenv("VLLM_BASE_URL")
 VLLM_API_KEY = os.getenv("VLLM_API_KEY")
 
