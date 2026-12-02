@@ -2,3 +2,13 @@
 .venv/
 results/
 __pycache__/
+
+# Python generated files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local databases
+*.db
+*.sqlite3
+yal_agent/day4_tools.py.save
