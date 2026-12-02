@@ -4,7 +4,7 @@
 
 The objective of Day 5 was to replace mock local operations with a backend service and integrate the Hospitality Agent with backend APIs over HTTP.
 
-The focus was on building a FastAPI-based hotel backend, implementing REST endpoints, persisting service requests in SQLite, connecting agent tools to the backend, and validating the complete request flow.
+The focus was on building a FastAPI-based hotel backend, implementing REST endpoints, persisting service requests in SQLite, connecting agent tools to the backend, and validating the request flow.
 
 ## 2. Backend Architecture
 
@@ -28,7 +28,7 @@ Main files:
 
 - `backend/main.py` — FastAPI application and API endpoints.
 - `backend/data.py` — Database initialization, mock data, and ticket persistence.
-- `backend/hotel.db` — SQLite database.
+- `backend/hotel.db` — Local SQLite database generated during development and execution. It is excluded from GitHub because it is a local runtime database.
 
 The backend includes mock guest and reservation records for local development and testing.
 
@@ -67,6 +67,8 @@ The database uses a persistent SQLite file, allowing ticket records to remain av
 
 A database migration was also implemented to add idempotency support while preserving existing ticket records.
 
+The database file is generated locally and is not included in the GitHub repository.
+
 ## 5. Agent-to-Backend HTTP Integration
 
 A separate backend HTTP client was implemented in:
@@ -102,6 +104,8 @@ The agent checks the backend result before confirming that a ticket has been cre
 For the end-to-end housekeeping verification, the classifier was mocked to return a deterministic housekeeping intent. The backend, HTTP client, tool executor, and SQLite persistence remained real.
 
 Emergency requests and unsupported or incomplete requests receive controlled responses rather than false confirmations.
+
+Although the backend APIs and their corresponding client tools are implemented, the end-to-end agent workflow has not yet been verified for all seven operational operations. The verified agent-to-backend workflow covers housekeeping ticket creation.
 
 ## 7. Idempotency and Duplicate Request Protection
 
@@ -174,7 +178,7 @@ The new Day 5 tests were executed successfully.
 | New Day 5 tests | 13 |
 | **Total** | **72** |
 
-**Final result: 72 passed, 0 failed.**
+**Final automated test result: 72 passed, 0 failed.**
 
 The complete test suite was executed using:
 
@@ -184,7 +188,7 @@ PYTHONPATH=. pytest -v
 
 ## 10. End-to-End Workflow Verification
 
-A real HTTP integration workflow was tested with a deterministic mocked classifier.
+A separate end-to-end HTTP integration workflow was manually verified with a deterministic mocked classifier.
 
 Test scenario:
 
@@ -209,6 +213,8 @@ The workflow successfully created a housekeeping ticket and returned its ticket 
 
 This verified communication across the agent and backend process boundary.
 
+This manual verification is separate from the 72 automated tests. The classifier was mocked, so it validates the backend integration rather than the complete live LLM classification pipeline.
+
 ## 11. Limitations and Future Improvements
 
 The following areas can be improved in subsequent development:
@@ -226,8 +232,10 @@ The current end-to-end verification used a mocked classifier, so it validates ba
 
 The Day 5 backend engineering work established a separate FastAPI hotel backend, implemented the operational API endpoints, integrated SQLite persistence, added idempotency protection, and connected agent tools through HTTP.
 
-The complete project test suite passed with **72 tests and zero failures**.
+The complete automated project test suite passed with **72 tests and zero failures**.
 
-The detailed endpoint definitions, request and response examples, and API conventions are maintained separately in:
+A separate manual end-to-end housekeeping workflow also verified communication between the agent and backend, including successful ticket creation and SQLite persistence.
+
+The detailed endpoint definitions, request and response examples, validation rules, and API conventions are maintained separately in:
 
 `docs/day5_API_contracts.md`
