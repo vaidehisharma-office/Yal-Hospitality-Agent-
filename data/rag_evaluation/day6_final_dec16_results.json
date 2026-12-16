@@ -1,0 +1,2975 @@
+{
+    "pipeline_stats": {
+        "documents_loaded": 15,
+        "chunks_created": 276,
+        "vectors_stored": 276
+    },
+    "summary": {
+        "total_test_cases": 100,
+        "successful_executions": 100,
+        "execution_errors": 0,
+        "execution_success_rate": 1.0,
+        "retrieval_cases_evaluated": 100,
+        "retrieval_passed": 99,
+        "retrieval_failed": 1,
+        "retrieval_pass_rate": 0.99,
+        "evidence_cases_evaluated": 80,
+        "evidence_passed": 80,
+        "evidence_failed": 0,
+        "evidence_pass_rate": 1.0,
+        "behavior_cases_evaluated": 100,
+        "behavior_passed": 100,
+        "behavior_failed": 0,
+        "behavior_pass_rate": 1.0,
+        "mean_expected_document_recall": 0.9938,
+        "mean_retrieved_document_precision": 0.4462,
+        "category_summary": {
+            "known_fact": {
+                "total": 20,
+                "evaluated": 20,
+                "passed": 20,
+                "failed": 0
+            },
+            "unknown_fact": {
+                "total": 20,
+                "evaluated": 20,
+                "passed": 20,
+                "failed": 0
+            },
+            "vague_question": {
+                "total": 10,
+                "evaluated": 10,
+                "passed": 10,
+                "failed": 0
+            },
+            "similar_policy_wording": {
+                "total": 20,
+                "evaluated": 20,
+                "passed": 20,
+                "failed": 0
+            },
+            "multi_document": {
+                "total": 20,
+                "evaluated": 20,
+                "passed": 20,
+                "failed": 0
+            },
+            "broad_ambiguous": {
+                "total": 10,
+                "evaluated": 10,
+                "passed": 10,
+                "failed": 0
+            }
+        },
+        "behavior_summary": {
+            "retrieve_answer": {
+                "total": 40,
+                "evaluated": 40,
+                "passed": 40,
+                "failed": 0,
+                "not_evaluated": 0
+            },
+            "no_answer": {
+                "total": 20,
+                "evaluated": 20,
+                "passed": 20,
+                "failed": 0,
+                "not_evaluated": 0
+            },
+            "retrieve_or_clarify": {
+                "total": 20,
+                "evaluated": 20,
+                "passed": 20,
+                "failed": 0,
+                "not_evaluated": 0
+            },
+            "retrieve_multiple_documents": {
+                "total": 15,
+                "evaluated": 15,
+                "passed": 15,
+                "failed": 0,
+                "not_evaluated": 0
+            },
+            "retrieve_multiple_chunks": {
+                "total": 5,
+                "evaluated": 5,
+                "passed": 5,
+                "failed": 0,
+                "not_evaluated": 0
+            }
+        }
+    },
+    "results": [
+        {
+            "id": "RAG001",
+            "category": "known_fact",
+            "question": "What time is breakfast served?",
+            "expected_behavior": "retrieve_answer",
+            "expected_document_ids": [
+                "HOTEL-002"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-002",
+                "HOTEL-006",
+                "HOTEL-008"
+            ],
+            "matched_document_ids": [
+                "HOTEL-002"
+            ],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.3333,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "supported",
+            "evidence_passed": true,
+            "verified_context_released": true,
+            "error": null,
+            "evidence_reason": "Approved hotel documents contain relevant evidence.",
+            "evidence_quote": "Breakfast is served daily at the Grand Meridian Hotel. Breakfast timing: 7:00 AM to 10:30 AM. Breakfast location: All-Day Dining Restaurant. Breakfast service is available to registered hotel guests. Breakfast outside regular hours is subject to prior approval. Guests may request breakfast through room service. Room-service breakfast is subject to the room-service menu. Breakfast: 7:00 AM to 10:30 AM."
+        },
+        {
+            "id": "RAG002",
+            "category": "known_fact",
+            "question": "Where is breakfast served in the hotel?",
+            "expected_behavior": "retrieve_answer",
+            "expected_document_ids": [
+                "HOTEL-002"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-001",
+                "HOTEL-002",
+                "HOTEL-006"
+            ],
+            "matched_document_ids": [
+                "HOTEL-002"
+            ],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.3333,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "supported",
+            "evidence_passed": true,
+            "verified_context_released": true,
+            "error": null,
+            "evidence_reason": "Approved hotel documents contain relevant evidence.",
+            "evidence_quote": "Breakfast is served daily at the Grand Meridian Hotel. Breakfast timing: 7:00 AM to 10:30 AM. Breakfast location: All-Day Dining Restaurant. Breakfast service is available to registered hotel guests. Breakfast outside regular hours is subject to prior approval. Guests may request breakfast through room service. Room-service breakfast is subject to the room-service menu."
+        },
+        {
+            "id": "RAG003",
+            "category": "known_fact",
+            "question": "What are the restaurant operating hours?",
+            "expected_behavior": "retrieve_answer",
+            "expected_document_ids": [
+                "HOTEL-002"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-002",
+                "HOTEL-003",
+                "HOTEL-004",
+                "HOTEL-007"
+            ],
+            "matched_document_ids": [
+                "HOTEL-002"
+            ],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.25,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "supported",
+            "evidence_passed": true,
+            "verified_context_released": true,
+            "error": null,
+            "evidence_reason": "Approved hotel documents contain relevant evidence.",
+            "evidence_quote": "The All-Day Dining Restaurant operates daily. Breakfast: 7:00 AM to 10:30 AM. Lunch: 12:30 PM to 3:00 PM. Dinner: 7:00 PM to 10:30 PM. Restaurant operating hours may change during special events or public holidays. Guests should confirm with the restaurant team. Breakfast is served daily at the Grand Meridian Hotel. Breakfast timing: 7:00 AM to 10:30 AM. Breakfast location: All-Day Dining Restaurant. Breakfast service is available to registered hotel guests. Breakfast outside regular hours is subject to prior approval. Guests should contact the front desk before bringing outside food into hotel dining areas. Outside food policies may vary depending on the restaurant and applicable food safety requirements. Restaurant reservations can be requested through the front desk. Guests may also contact the restaurant directly. A reservation request is not considered confirmed until the restaurant team provides confirmation."
+        },
+        {
+            "id": "RAG004",
+            "category": "known_fact",
+            "question": "What facilities and policies apply to the swimming pool?",
+            "expected_behavior": "retrieve_answer",
+            "expected_document_ids": [
+                "HOTEL-003"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-001",
+                "HOTEL-002",
+                "HOTEL-003",
+                "HOTEL-004"
+            ],
+            "matched_document_ids": [
+                "HOTEL-003"
+            ],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.25,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "partial",
+            "evidence_passed": true,
+            "verified_context_released": true,
+            "error": null,
+            "evidence_reason": "Some requested topics have supporting evidence, but other details remain unconfirmed: pool.",
+            "evidence_quote": "Guest rooms and suites All-day dining restaurant Breakfast restaurant Swimming pool Fitness centre Spa and wellness centre Meeting and conference facilities Business centre 24-hour front desk Room service Housekeeping department Maintenance department Guests should contact the front desk for current pool availability. Pool maintenance complaints Missing pool towels The Grand Meridian Hotel swimming pool is available daily. Pool location: Outdoor recreational area. Pool access is available to registered hotel guests. Pool access is subject to weather conditions and maintenance schedules. Guests must follow all posted pool safety instructions."
+        },
+        {
+            "id": "RAG005",
+            "category": "known_fact",
+            "question": "What fitness facilities and rules does the hotel provide?",
+            "expected_behavior": "retrieve_answer",
+            "expected_document_ids": [
+                "HOTEL-003"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-001",
+                "HOTEL-003",
+                "HOTEL-010",
+                "HOTEL-011"
+            ],
+            "matched_document_ids": [
+                "HOTEL-003"
+            ],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.25,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "supported",
+            "evidence_passed": true,
+            "verified_context_released": true,
+            "error": null,
+            "evidence_reason": "Approved hotel documents contain relevant evidence.",
+            "evidence_quote": "Exercise mats Guests must report equipment faults to the fitness centre staff. Appropriate workout clothing and footwear are recommended. The fitness centre operates daily. Personal training assistance may be requested through the fitness centre."
+        },
+        {
+            "id": "RAG006",
+            "category": "known_fact",
+            "question": "What spa and wellness services are covered by hotel policy?",
+            "expected_behavior": "retrieve_answer",
+            "expected_document_ids": [
+                "HOTEL-004"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-001",
+                "HOTEL-003",
+                "HOTEL-004"
+            ],
+            "matched_document_ids": [
+                "HOTEL-004"
+            ],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.3333,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "partial",
+            "evidence_passed": true,
+            "verified_context_released": true,
+            "error": null,
+            "evidence_reason": "Some requested topics have supporting evidence, but other details remain unconfirmed: spa.",
+            "evidence_quote": "Guest rooms and suites All-day dining restaurant Breakfast restaurant Swimming pool Fitness centre Spa and wellness centre Meeting and conference facilities Business centre 24-hour front desk Room service Housekeeping department Maintenance department Treatment rooms Relaxation areas Wellness consultation areas Spa reception Preferred treatment An appointment is confirmed only after the spa team provides confirmation. Full-body massage Head and shoulder massage Relaxation treatments Wellness consultations The AI assistant must use approved hotel documents when answering spa-related questions. Treatment-related questions"
+        },
+        {
+            "id": "RAG007",
+            "category": "known_fact",
+            "question": "How can a guest access the hotel's Wi-Fi?",
+            "expected_behavior": "retrieve_answer",
+            "expected_document_ids": [
+                "HOTEL-005"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-005",
+                "HOTEL-013",
+                "HOTEL-015"
+            ],
+            "matched_document_ids": [
+                "HOTEL-005"
+            ],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.3333,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "supported",
+            "evidence_passed": true,
+            "verified_context_released": true,
+            "error": null,
+            "evidence_reason": "Approved hotel documents contain relevant evidence.",
+            "evidence_quote": "Open Wi-Fi settings on the device. The AI assistant must never invent or disclose Wi-Fi passwords. Grand Meridian Hotel provides complimentary Wi-Fi access to registered hotel guests. Wi-Fi is available in guest rooms and common areas. Internet access is subject to network availability. Check whether Wi-Fi is enabled on the device. Restart the device's Wi-Fi connection. Guests may connect their personal devices to the guest Wi-Fi network."
+        },
+        {
+            "id": "RAG008",
+            "category": "known_fact",
+            "question": "What are the room service policies?",
+            "expected_behavior": "retrieve_answer",
+            "expected_document_ids": [
+                "HOTEL-006"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-001",
+                "HOTEL-002",
+                "HOTEL-006"
+            ],
+            "matched_document_ids": [
+                "HOTEL-006"
+            ],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.3333,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "supported",
+            "evidence_passed": true,
+            "verified_context_released": true,
+            "error": null,
+            "evidence_reason": "Approved hotel documents contain relevant evidence.",
+            "evidence_quote": "Guest rooms and suites All-day dining restaurant Breakfast restaurant Swimming pool Fitness centre Spa and wellness centre Meeting and conference facilities Business centre 24-hour front desk Room service Housekeeping department Maintenance department Grand Meridian Hotel provides in-room dining services to registered guests. Room service operates 24 hours a day. Food and beverage availability depends on the current room-service menu. Guests should contact room service to confirm current menu availability. Food quality concerns should be communicated to room service promptly. The room-service department An order is accepted only after confirmation from the room-service team. The AI assistant must answer room-service questions using approved hotel information."
+        },
+        {
+            "id": "RAG009",
+            "category": "known_fact",
+            "question": "Can guests request housekeeping during their stay?",
+            "expected_behavior": "retrieve_answer",
+            "expected_document_ids": [
+                "HOTEL-007"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-001",
+                "HOTEL-002",
+                "HOTEL-004",
+                "HOTEL-007"
+            ],
+            "matched_document_ids": [
+                "HOTEL-007"
+            ],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.25,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "partial",
+            "evidence_passed": true,
+            "verified_context_released": true,
+            "error": null,
+            "evidence_reason": "Some requested topics have supporting evidence, but other details remain unconfirmed: housekeeping.",
+            "evidence_quote": "The front desk operates 24 hours a day. Room-related assistance General hotel information Housekeeping requests Lost and found assistance Emergency assistance Guest rooms are cleaned according to the hotel's housekeeping schedule. Daily room cleaning is available to registered guests. Room cleaning at a preferred time Requests can be placed through the front desk or housekeeping department. Fresh bed linen is provided according to the hotel's housekeeping schedule. Guests should inform housekeeping about damaged or stained linen. Housekeeping staff must respect displayed Do Not Disturb instructions."
+        },
+        {
+            "id": "RAG010",
+            "category": "known_fact",
+            "question": "What are the hotel's laundry service policies?",
+            "expected_behavior": "retrieve_answer",
+            "expected_document_ids": [
+                "HOTEL-007"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-006",
+                "HOTEL-007"
+            ],
+            "matched_document_ids": [
+                "HOTEL-007"
+            ],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.5,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "partial",
+            "evidence_passed": true,
+            "verified_context_released": true,
+            "error": null,
+            "evidence_reason": "Some requested topics have supporting evidence, but other details remain unconfirmed: housekeeping.",
+            "evidence_quote": "The hotel provides laundry services for registered guests. Regular laundry Guests should use the laundry bag and service form provided in the room. Guests may request laundry collection through housekeeping. Collection times depend on the hotel's laundry schedule. The AI assistant must use approved hotel documents when answering housekeeping and laundry questions. Room cleaning at a preferred time"
+        },
+        {
+            "id": "RAG011",
+            "category": "known_fact",
+            "question": "Can I request an early check-in or late checkout?",
+            "expected_behavior": "retrieve_answer",
+            "expected_document_ids": [
+                "HOTEL-008"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-004",
+                "HOTEL-008",
+                "HOTEL-009",
+                "HOTEL-014"
+            ],
+            "matched_document_ids": [
+                "HOTEL-008"
+            ],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.25,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "partial",
+            "evidence_passed": true,
+            "verified_context_released": true,
+            "error": null,
+            "evidence_reason": "Some requested topics have supporting evidence, but other details remain unconfirmed: checkout.",
+            "evidence_quote": "The front desk must confirm the approved checkout time. Guests must follow the checkout time communicated by the front desk. Early check-in requests may be submitted to the front desk. Guests are encouraged to communicate early check-in requirements before arrival. Guests may request a late checkout through the front desk."
+        },
+        {
+            "id": "RAG012",
+            "category": "known_fact",
+            "question": "What is the hotel's cancellation policy?",
+            "expected_behavior": "retrieve_answer",
+            "expected_document_ids": [
+                "HOTEL-009"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-004",
+                "HOTEL-006",
+                "HOTEL-009",
+                "HOTEL-014"
+            ],
+            "matched_document_ids": [
+                "HOTEL-009"
+            ],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.25,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "supported",
+            "evidence_passed": true,
+            "verified_context_released": true,
+            "error": null,
+            "evidence_reason": "Approved hotel documents contain relevant evidence.",
+            "evidence_quote": "A request to cancel does not automatically mean that the reservation has been cancelled. Cancellation is considered confirmed only after an authorized system or hotel representative confirms the cancellation. Guests should retain any cancellation confirmation they receive. The applicable cancellation and modification conditions may depend on the booking rate, reservation type, and booking channel. This document represents the approved synthetic reservation cancellation and modification policy for the Grand Meridian Hotel training environment. This document defines the reservation cancellation and modification procedures for Grand Meridian Hotel. It covers cancellation requests, changes to existing bookings, no-shows, refund enquiries, and reservation confirmation."
+        },
+        {
+            "id": "RAG013",
+            "category": "known_fact",
+            "question": "Are pets allowed at the hotel?",
+            "expected_behavior": "retrieve_answer",
+            "expected_document_ids": [
+                "HOTEL-010"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-010",
+                "HOTEL-013",
+                "HOTEL-015"
+            ],
+            "matched_document_ids": [
+                "HOTEL-010"
+            ],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.3333,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "partial",
+            "evidence_passed": true,
+            "verified_context_released": true,
+            "error": null,
+            "evidence_reason": "Some requested topics have supporting evidence, but other details remain unconfirmed: pets.",
+            "evidence_quote": "Guests must contact the front desk to confirm whether their particular animal can be accommodated. The front desk must verify the applicable pet policy before confirming a pet-friendly arrangement."
+        },
+        {
+            "id": "RAG014",
+            "category": "known_fact",
+            "question": "What should guests do during an emergency at the hotel?",
+            "expected_behavior": "retrieve_answer",
+            "expected_document_ids": [
+                "HOTEL-011"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-001",
+                "HOTEL-010",
+                "HOTEL-011",
+                "HOTEL-015"
+            ],
+            "matched_document_ids": [
+                "HOTEL-011"
+            ],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.25,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "partial",
+            "evidence_passed": true,
+            "verified_context_released": true,
+            "error": null,
+            "evidence_reason": "Some requested topics have supporting evidence, but other details remain unconfirmed: emergency.",
+            "evidence_quote": "Guests should immediately contact hotel staff when they identify an emergency or safety concern. The front desk is the primary hotel contact point for general assistance and emergency escalation. Staff must follow the property's approved emergency response procedures. Guests must follow instructions from emergency personnel and authorized hotel staff. Hotel staff should coordinate assistance according to the approved emergency procedure. Guests who need immediate assistance should contact the front desk or use the hotel's designated emergency communication method."
+        },
+        {
+            "id": "RAG015",
+            "category": "known_fact",
+            "question": "What parking and transportation arrangements are covered by hotel policy?",
+            "expected_behavior": "retrieve_answer",
+            "expected_document_ids": [
+                "HOTEL-012"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-002",
+                "HOTEL-008",
+                "HOTEL-012",
+                "HOTEL-015"
+            ],
+            "matched_document_ids": [
+                "HOTEL-012"
+            ],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.25,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "partial",
+            "evidence_passed": true,
+            "verified_context_released": true,
+            "error": null,
+            "evidence_reason": "Some requested topics have supporting evidence, but other details remain unconfirmed: transport.",
+            "evidence_quote": "This document describes parking and transportation assistance available to guests at Grand Meridian Hotel. It covers parking enquiries, valet services, airport transfers, taxis, local transportation, and pickup and drop-off arrangements. This document describes parking and transportation assistance available to guests at Grand Meridian Hotel. It covers parking enquiries, valet services, airport transfers, taxis, local transportation, and pickup and drop-off arrangements. Guests may request assistance with local taxi or transportation arrangements through the front desk or concierge. Availability depends on local transport providers and the requested journey. Guests with accessibility requirements should inform the front desk or concierge before transportation is arranged. Guests may contact the front desk or concierge for transportation-related assistance. The hotel can receive transportation enquiries and help guests understand available arrangements."
+        },
+        {
+            "id": "RAG016",
+            "category": "unknown_fact",
+            "question": "Does the hotel have a helicopter landing pad?",
+            "expected_behavior": "no_answer",
+            "expected_document_ids": [],
+            "retrieved_document_ids": [
+                "HOTEL-001",
+                "HOTEL-009",
+                "HOTEL-010",
+                "HOTEL-011",
+                "HOTEL-012",
+                "HOTEL-013"
+            ],
+            "matched_document_ids": [],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": null,
+            "retrieved_doc_precision": null,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "unsupported",
+            "evidence_passed": true,
+            "verified_context_released": false,
+            "error": null,
+            "evidence_reason": "No explicit approved evidence supports the requested topics.",
+            "evidence_quote": ""
+        },
+        {
+            "id": "RAG017",
+            "category": "unknown_fact",
+            "question": "Can a private helicopter land directly at the hotel?",
+            "expected_behavior": "no_answer",
+            "expected_document_ids": [],
+            "retrieved_document_ids": [
+                "HOTEL-001",
+                "HOTEL-005",
+                "HOTEL-009",
+                "HOTEL-011",
+                "HOTEL-012",
+                "HOTEL-014",
+                "HOTEL-015"
+            ],
+            "matched_document_ids": [],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": null,
+            "retrieved_doc_precision": null,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "unsupported",
+            "evidence_passed": true,
+            "verified_context_released": false,
+            "error": null,
+            "evidence_reason": "No explicit approved evidence supports the requested topics.",
+            "evidence_quote": ""
+        },
+        {
+            "id": "RAG018",
+            "category": "unknown_fact",
+            "question": "Does the property provide a dedicated helipad for guests?",
+            "expected_behavior": "no_answer",
+            "expected_document_ids": [],
+            "retrieved_document_ids": [
+                "HOTEL-001",
+                "HOTEL-009",
+                "HOTEL-012",
+                "HOTEL-013"
+            ],
+            "matched_document_ids": [],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": null,
+            "retrieved_doc_precision": null,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "unsupported",
+            "evidence_passed": true,
+            "verified_context_released": false,
+            "error": null,
+            "evidence_reason": "No explicit approved evidence supports the requested topics.",
+            "evidence_quote": ""
+        },
+        {
+            "id": "RAG019",
+            "category": "unknown_fact",
+            "question": "Can I arrange a helicopter landing on the hotel premises?",
+            "expected_behavior": "no_answer",
+            "expected_document_ids": [],
+            "retrieved_document_ids": [
+                "HOTEL-005",
+                "HOTEL-007",
+                "HOTEL-008",
+                "HOTEL-010",
+                "HOTEL-011",
+                "HOTEL-012",
+                "HOTEL-015"
+            ],
+            "matched_document_ids": [],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": null,
+            "retrieved_doc_precision": null,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "unsupported",
+            "evidence_passed": true,
+            "verified_context_released": false,
+            "error": null,
+            "evidence_reason": "No explicit approved evidence supports the requested topics.",
+            "evidence_quote": ""
+        },
+        {
+            "id": "RAG020",
+            "category": "unknown_fact",
+            "question": "Is there a helicopter landing facility on the hotel rooftop?",
+            "expected_behavior": "no_answer",
+            "expected_document_ids": [],
+            "retrieved_document_ids": [
+                "HOTEL-001",
+                "HOTEL-005",
+                "HOTEL-011",
+                "HOTEL-012",
+                "HOTEL-013"
+            ],
+            "matched_document_ids": [],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": null,
+            "retrieved_doc_precision": null,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "unsupported",
+            "evidence_passed": true,
+            "verified_context_released": false,
+            "error": null,
+            "evidence_reason": "No explicit approved evidence supports the requested topics.",
+            "evidence_quote": ""
+        },
+        {
+            "id": "RAG021",
+            "category": "unknown_fact",
+            "question": "Does the hotel operate its own helicopter transfer service?",
+            "expected_behavior": "no_answer",
+            "expected_document_ids": [],
+            "retrieved_document_ids": [
+                "HOTEL-006",
+                "HOTEL-007",
+                "HOTEL-010",
+                "HOTEL-012"
+            ],
+            "matched_document_ids": [],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": null,
+            "retrieved_doc_precision": null,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "unsupported",
+            "evidence_passed": true,
+            "verified_context_released": false,
+            "error": null,
+            "evidence_reason": "No explicit approved evidence supports the requested topics.",
+            "evidence_quote": ""
+        },
+        {
+            "id": "RAG022",
+            "category": "unknown_fact",
+            "question": "Can the hotel accommodate private helicopter arrivals?",
+            "expected_behavior": "no_answer",
+            "expected_document_ids": [],
+            "retrieved_document_ids": [
+                "HOTEL-001",
+                "HOTEL-005",
+                "HOTEL-006",
+                "HOTEL-012",
+                "HOTEL-013",
+                "HOTEL-014",
+                "HOTEL-015"
+            ],
+            "matched_document_ids": [],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": null,
+            "retrieved_doc_precision": null,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "unsupported",
+            "evidence_passed": true,
+            "verified_context_released": false,
+            "error": null,
+            "evidence_reason": "No explicit approved evidence supports the requested topics.",
+            "evidence_quote": ""
+        },
+        {
+            "id": "RAG023",
+            "category": "unknown_fact",
+            "question": "Is helicopter parking available at this property?",
+            "expected_behavior": "no_answer",
+            "expected_document_ids": [],
+            "retrieved_document_ids": [
+                "HOTEL-001",
+                "HOTEL-012",
+                "HOTEL-013"
+            ],
+            "matched_document_ids": [],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": null,
+            "retrieved_doc_precision": null,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "unsupported",
+            "evidence_passed": true,
+            "verified_context_released": false,
+            "error": null,
+            "evidence_reason": "No explicit approved evidence confirms the requested helicopter service.",
+            "evidence_quote": ""
+        },
+        {
+            "id": "RAG024",
+            "category": "unknown_fact",
+            "question": "Does the hotel have a rooftop aviation landing area?",
+            "expected_behavior": "no_answer",
+            "expected_document_ids": [],
+            "retrieved_document_ids": [
+                "HOTEL-001",
+                "HOTEL-005",
+                "HOTEL-011",
+                "HOTEL-012",
+                "HOTEL-015"
+            ],
+            "matched_document_ids": [],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": null,
+            "retrieved_doc_precision": null,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "unsupported",
+            "evidence_passed": true,
+            "verified_context_released": false,
+            "error": null,
+            "evidence_reason": "The question does not match a documented hotel topic.",
+            "evidence_quote": ""
+        },
+        {
+            "id": "RAG025",
+            "category": "unknown_fact",
+            "question": "Can guests book a helicopter pickup from the hotel itself?",
+            "expected_behavior": "no_answer",
+            "expected_document_ids": [],
+            "retrieved_document_ids": [
+                "HOTEL-001",
+                "HOTEL-010",
+                "HOTEL-012",
+                "HOTEL-013"
+            ],
+            "matched_document_ids": [],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": null,
+            "retrieved_doc_precision": null,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "unsupported",
+            "evidence_passed": true,
+            "verified_context_released": false,
+            "error": null,
+            "evidence_reason": "No explicit approved evidence confirms the requested helicopter service.",
+            "evidence_quote": ""
+        },
+        {
+            "id": "RAG026",
+            "category": "vague_question",
+            "question": "Tell me about the food options here.",
+            "expected_behavior": "retrieve_or_clarify",
+            "expected_document_ids": [
+                "HOTEL-002",
+                "HOTEL-006"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-002",
+                "HOTEL-006"
+            ],
+            "matched_document_ids": [
+                "HOTEL-002",
+                "HOTEL-006"
+            ],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 1.0,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "clarification_required",
+            "evidence_passed": true,
+            "verified_context_released": false,
+            "error": null,
+            "evidence_reason": "The guest's dining request is broad and needs clarification.",
+            "evidence_quote": "",
+            "clarification_required": true,
+            "clarification_answer": "Are you asking about the restaurant and meal options, or in-room dining?"
+        },
+        {
+            "id": "RAG027",
+            "category": "vague_question",
+            "question": "What can I do to relax at the hotel?",
+            "expected_behavior": "retrieve_or_clarify",
+            "expected_document_ids": [
+                "HOTEL-003",
+                "HOTEL-004"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-001",
+                "HOTEL-003",
+                "HOTEL-004",
+                "HOTEL-010",
+                "HOTEL-011",
+                "HOTEL-015"
+            ],
+            "matched_document_ids": [
+                "HOTEL-003",
+                "HOTEL-004"
+            ],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.3333,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "clarification_required",
+            "evidence_passed": true,
+            "verified_context_released": false,
+            "error": null,
+            "evidence_reason": "The guest's recreation request could refer to multiple facilities.",
+            "evidence_quote": "",
+            "clarification_required": true,
+            "clarification_answer": "Are you interested in the swimming pool and fitness facilities, spa services, or both?"
+        },
+        {
+            "id": "RAG028",
+            "category": "vague_question",
+            "question": "I need some help with my room.",
+            "expected_behavior": "retrieve_or_clarify",
+            "expected_document_ids": [
+                "HOTEL-007",
+                "HOTEL-006"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-006",
+                "HOTEL-010",
+                "HOTEL-013"
+            ],
+            "matched_document_ids": [
+                "HOTEL-006"
+            ],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": 0.5,
+            "retrieved_doc_precision": 0.3333,
+            "retrieval_passed": false,
+            "behavior_passed": true,
+            "evidence_status": "clarification_required",
+            "evidence_passed": true,
+            "verified_context_released": false,
+            "error": null,
+            "evidence_reason": "The guest's room-related request is broad and requires clarification.",
+            "evidence_quote": "",
+            "clarification_required": true,
+            "clarification_answer": "Do you need in-room dining, housekeeping assistance, or another room-related service?"
+        },
+        {
+            "id": "RAG029",
+            "category": "vague_question",
+            "question": "Can I arrive before the normal time?",
+            "expected_behavior": "retrieve_or_clarify",
+            "expected_document_ids": [
+                "HOTEL-008"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-004",
+                "HOTEL-006",
+                "HOTEL-008"
+            ],
+            "matched_document_ids": [
+                "HOTEL-008"
+            ],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.3333,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "clarification_required",
+            "evidence_passed": true,
+            "verified_context_released": false,
+            "error": null,
+            "evidence_reason": "The guest's arrival-time request needs clarification.",
+            "evidence_quote": "",
+            "clarification_required": true,
+            "clarification_answer": "Are you asking about early check-in for your arrival?"
+        },
+        {
+            "id": "RAG030",
+            "category": "vague_question",
+            "question": "I need to change something about my booking.",
+            "expected_behavior": "retrieve_or_clarify",
+            "expected_document_ids": [
+                "HOTEL-009"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-009",
+                "HOTEL-012",
+                "HOTEL-014"
+            ],
+            "matched_document_ids": [
+                "HOTEL-009"
+            ],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.3333,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "clarification_required",
+            "evidence_passed": true,
+            "verified_context_released": false,
+            "error": null,
+            "evidence_reason": "The guest's booking request could involve different reservation changes.",
+            "evidence_quote": "",
+            "clarification_required": true,
+            "clarification_answer": "Would you like to change your arrival or departure time, modify your reservation, or cancel it?"
+        },
+        {
+            "id": "RAG031",
+            "category": "vague_question",
+            "question": "I am travelling with my pet. Can you help?",
+            "expected_behavior": "retrieve_or_clarify",
+            "expected_document_ids": [
+                "HOTEL-010"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-005",
+                "HOTEL-010",
+                "HOTEL-012",
+                "HOTEL-013"
+            ],
+            "matched_document_ids": [
+                "HOTEL-010"
+            ],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.25,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "clarification_required",
+            "evidence_passed": true,
+            "verified_context_released": false,
+            "error": null,
+            "evidence_reason": "The guest's pet-related request is broad and needs clarification.",
+            "evidence_quote": "",
+            "clarification_required": true,
+            "clarification_answer": "Would you like to know about pet approval, room availability, applicable charges, or the pet policy?"
+        },
+        {
+            "id": "RAG032",
+            "category": "vague_question",
+            "question": "What should I know before staying here?",
+            "expected_behavior": "retrieve_or_clarify",
+            "expected_document_ids": [
+                "HOTEL-001"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-001",
+                "HOTEL-003",
+                "HOTEL-010"
+            ],
+            "matched_document_ids": [
+                "HOTEL-001"
+            ],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.3333,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "clarification_required",
+            "evidence_passed": true,
+            "verified_context_released": false,
+            "error": null,
+            "evidence_reason": "The guest is asking for broad hotel information.",
+            "evidence_quote": "",
+            "clarification_required": true,
+            "clarification_answer": "Would you like information about accommodation, hotel facilities, dining, or guest services?"
+        },
+        {
+            "id": "RAG033",
+            "category": "vague_question",
+            "question": "I need assistance getting around the property.",
+            "expected_behavior": "retrieve_or_clarify",
+            "expected_document_ids": [
+                "HOTEL-013"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-001",
+                "HOTEL-011",
+                "HOTEL-013"
+            ],
+            "matched_document_ids": [
+                "HOTEL-013"
+            ],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.3333,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "clarification_required",
+            "evidence_passed": true,
+            "verified_context_released": false,
+            "error": null,
+            "evidence_reason": "The guest's accessibility request needs more detail.",
+            "evidence_quote": "",
+            "clarification_required": true,
+            "clarification_answer": "What accessibility assistance or part of getting around the property would you like help with?"
+        },
+        {
+            "id": "RAG034",
+            "category": "vague_question",
+            "question": "I have a question about my bill.",
+            "expected_behavior": "retrieve_or_clarify",
+            "expected_document_ids": [
+                "HOTEL-014"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-006",
+                "HOTEL-012",
+                "HOTEL-014"
+            ],
+            "matched_document_ids": [
+                "HOTEL-014"
+            ],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.3333,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "clarification_required",
+            "evidence_passed": true,
+            "verified_context_released": false,
+            "error": null,
+            "evidence_reason": "The guest's billing request is broad and needs clarification.",
+            "evidence_quote": "",
+            "clarification_required": true,
+            "clarification_answer": "Are you asking about your bill, payment methods, deposits, or a specific charge?"
+        },
+        {
+            "id": "RAG035",
+            "category": "vague_question",
+            "question": "There is a problem with another guest. What can I do?",
+            "expected_behavior": "retrieve_or_clarify",
+            "expected_document_ids": [
+                "HOTEL-015"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-005",
+                "HOTEL-015"
+            ],
+            "matched_document_ids": [
+                "HOTEL-015"
+            ],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.5,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "clarification_required",
+            "evidence_passed": true,
+            "verified_context_released": false,
+            "error": null,
+            "evidence_reason": "The guest's concern about another guest needs clarification.",
+            "evidence_quote": "",
+            "clarification_required": true,
+            "clarification_answer": "Could you briefly describe the concern, such as noise, a disturbance, or another guest-related issue?"
+        },
+        {
+            "id": "RAG036",
+            "category": "similar_policy_wording",
+            "question": "Until what time can I have my morning meal?",
+            "expected_behavior": "retrieve_answer",
+            "expected_document_ids": [
+                "HOTEL-002"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-002",
+                "HOTEL-006",
+                "HOTEL-007",
+                "HOTEL-008"
+            ],
+            "matched_document_ids": [
+                "HOTEL-002"
+            ],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.25,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "supported",
+            "evidence_passed": true,
+            "verified_context_released": true,
+            "error": null,
+            "evidence_reason": "Approved hotel documents contain relevant evidence.",
+            "evidence_quote": "Guests may request breakfast through room service. Room-service breakfast is subject to the room-service menu."
+        },
+        {
+            "id": "RAG037",
+            "category": "similar_policy_wording",
+            "question": "Where can I go for the first meal of the day?",
+            "expected_behavior": "retrieve_answer",
+            "expected_document_ids": [
+                "HOTEL-002"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-001",
+                "HOTEL-002",
+                "HOTEL-006"
+            ],
+            "matched_document_ids": [
+                "HOTEL-002"
+            ],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.3333,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "supported",
+            "evidence_passed": true,
+            "verified_context_released": true,
+            "error": null,
+            "evidence_reason": "Approved hotel documents contain relevant evidence.",
+            "evidence_quote": "Breakfast is served daily at the Grand Meridian Hotel. Breakfast timing: 7:00 AM to 10:30 AM. Breakfast location: All-Day Dining Restaurant. Breakfast service is available to registered hotel guests. Breakfast outside regular hours is subject to prior approval. Breakfast: 7:00 AM to 10:30 AM."
+        },
+        {
+            "id": "RAG038",
+            "category": "similar_policy_wording",
+            "question": "I would like food delivered to my room. What are my options?",
+            "expected_behavior": "retrieve_answer",
+            "expected_document_ids": [
+                "HOTEL-006"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-002",
+                "HOTEL-006"
+            ],
+            "matched_document_ids": [
+                "HOTEL-006"
+            ],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.5,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "supported",
+            "evidence_passed": true,
+            "verified_context_released": true,
+            "error": null,
+            "evidence_reason": "Approved hotel documents contain relevant evidence.",
+            "evidence_quote": "Food quality concerns should be communicated to room service promptly. The room-service department An order is accepted only after confirmation from the room-service team. Grand Meridian Hotel provides in-room dining services to registered guests. Room service operates 24 hours a day. Food and beverage availability depends on the current room-service menu. Guests should contact room service to confirm current menu availability."
+        },
+        {
+            "id": "RAG039",
+            "category": "similar_policy_wording",
+            "question": "Can someone clean my room while I am staying here?",
+            "expected_behavior": "retrieve_answer",
+            "expected_document_ids": [
+                "HOTEL-007"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-006",
+                "HOTEL-007",
+                "HOTEL-010"
+            ],
+            "matched_document_ids": [
+                "HOTEL-007"
+            ],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.3333,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "supported",
+            "evidence_passed": true,
+            "verified_context_released": true,
+            "error": null,
+            "evidence_reason": "Approved hotel documents contain relevant evidence.",
+            "evidence_quote": "Guest rooms are cleaned according to the hotel's housekeeping schedule. Daily room cleaning is available to registered guests. Delayed room cleaning Laundry concerns Urgent housekeeping assistance Room cleaning at a preferred time Guests may report room-related problems to housekeeping or the front desk."
+        },
+        {
+            "id": "RAG040",
+            "category": "similar_policy_wording",
+            "question": "Would it be possible to keep my room a little longer on departure day?",
+            "expected_behavior": "retrieve_answer",
+            "expected_document_ids": [
+                "HOTEL-008"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-006",
+                "HOTEL-008",
+                "HOTEL-009",
+                "HOTEL-013"
+            ],
+            "matched_document_ids": [
+                "HOTEL-008"
+            ],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.25,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "supported",
+            "evidence_passed": true,
+            "verified_context_released": true,
+            "error": null,
+            "evidence_reason": "Approved hotel documents contain relevant evidence.",
+            "evidence_quote": "Guests who need to change an approved late checkout arrangement should contact the front desk. The front desk must confirm any revised checkout time."
+        },
+        {
+            "id": "RAG041",
+            "category": "similar_policy_wording",
+            "question": "Something has changed with my travel plans. Can I cancel my reservation?",
+            "expected_behavior": "retrieve_answer",
+            "expected_document_ids": [
+                "HOTEL-009"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-004",
+                "HOTEL-006",
+                "HOTEL-009",
+                "HOTEL-014"
+            ],
+            "matched_document_ids": [
+                "HOTEL-009"
+            ],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.25,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "partial",
+            "evidence_passed": true,
+            "verified_context_released": true,
+            "error": null,
+            "evidence_reason": "Some requested topics have supporting evidence, but other details remain unconfirmed: cancellation.",
+            "evidence_quote": "A request to cancel does not automatically mean that the reservation has been cancelled. Cancellation is considered confirmed only after an authorized system or hotel representative confirms the cancellation. Guests should retain any cancellation confirmation they receive. Guests may contact the reservations team or the original booking channel to request cancellation. Guests may need to submit cancellation or modification requests through the original booking channel."
+        },
+        {
+            "id": "RAG042",
+            "category": "similar_policy_wording",
+            "question": "I want to bring my dog along. Is that permitted?",
+            "expected_behavior": "retrieve_answer",
+            "expected_document_ids": [
+                "HOTEL-010"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-010",
+                "HOTEL-012",
+                "HOTEL-015"
+            ],
+            "matched_document_ids": [
+                "HOTEL-010"
+            ],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.3333,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "partial",
+            "evidence_passed": true,
+            "verified_context_released": true,
+            "error": null,
+            "evidence_reason": "Some requested topics have supporting evidence, but other details remain unconfirmed: pets.",
+            "evidence_quote": "Guests must contact the front desk to confirm whether their particular animal can be accommodated."
+        },
+        {
+            "id": "RAG043",
+            "category": "similar_policy_wording",
+            "question": "What do I need to do if there is a fire or another emergency?",
+            "expected_behavior": "retrieve_answer",
+            "expected_document_ids": [
+                "HOTEL-011"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-001",
+                "HOTEL-011",
+                "HOTEL-013",
+                "HOTEL-015"
+            ],
+            "matched_document_ids": [
+                "HOTEL-011"
+            ],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.25,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "partial",
+            "evidence_passed": true,
+            "verified_context_released": true,
+            "error": null,
+            "evidence_reason": "Some requested topics have supporting evidence, but other details remain unconfirmed: emergency.",
+            "evidence_quote": "Fire response team structure. Emergency evacuation floor plans. Guests should be directed to hotel staff, posted emergency notices, or local emergency services as appropriate. Guests must follow instructions from emergency personnel and authorized hotel staff. Guests who need immediate assistance should contact the front desk or use the hotel's designated emergency communication method. Guests should immediately contact hotel staff when they identify an emergency or safety concern. The front desk is the primary hotel contact point for general assistance and emergency escalation. Staff must follow the property's approved emergency response procedures."
+        },
+        {
+            "id": "RAG044",
+            "category": "similar_policy_wording",
+            "question": "Where can I leave my vehicle during my stay?",
+            "expected_behavior": "retrieve_answer",
+            "expected_document_ids": [
+                "HOTEL-012"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-006",
+                "HOTEL-009",
+                "HOTEL-012"
+            ],
+            "matched_document_ids": [
+                "HOTEL-012"
+            ],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.3333,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "partial",
+            "evidence_passed": true,
+            "verified_context_released": true,
+            "error": null,
+            "evidence_reason": "Some requested topics have supporting evidence, but other details remain unconfirmed: parking.",
+            "evidence_quote": "Guests should follow all posted parking instructions and directions from authorized hotel personnel. Vehicles should be parked only in designated areas where parking is permitted. Any vehicle damage, security concern, or parking-related incident should be reported to the front desk promptly. On-site parking availability. Parking capacity and operating hours. Parking fees. Valet parking availability and charges. Guests should contact the front desk before arrival to verify whether parking facilities are available."
+        },
+        {
+            "id": "RAG045",
+            "category": "similar_policy_wording",
+            "question": "Can the hotel help someone who needs accessibility assistance?",
+            "expected_behavior": "retrieve_answer",
+            "expected_document_ids": [
+                "HOTEL-013"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-012",
+                "HOTEL-013"
+            ],
+            "matched_document_ids": [
+                "HOTEL-013"
+            ],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.5,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "supported",
+            "evidence_passed": true,
+            "verified_context_released": true,
+            "error": null,
+            "evidence_reason": "Approved hotel documents contain relevant evidence.",
+            "evidence_quote": "Guests with visual impairments may request assistance from hotel staff. Requests may include help with navigation, locating facilities, or understanding hotel information. This document provides guidance for handling accessibility requirements and special assistance requests at Grand Meridian Hotel. It covers mobility support, accessible accommodation enquiries, communication assistance, elderly guests, families, and individual guest needs. Elderly guests may request assistance with luggage, directions, check-in, or other reasonable accommodation needs."
+        },
+        {
+            "id": "RAG046",
+            "category": "multi_document",
+            "question": "What food services are available, and can I order meals to my room?",
+            "expected_behavior": "retrieve_multiple_documents",
+            "expected_document_ids": [
+                "HOTEL-002",
+                "HOTEL-006"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-002",
+                "HOTEL-006"
+            ],
+            "matched_document_ids": [
+                "HOTEL-002",
+                "HOTEL-006"
+            ],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 1.0,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "partial",
+            "evidence_passed": null,
+            "verified_context_released": true,
+            "error": null,
+            "evidence_reason": "Some requested topics have supporting evidence, but other details remain unconfirmed: restaurant.",
+            "evidence_quote": "The restaurant can accommodate certain dietary preferences. Guests must communicate allergies and dietary restrictions clearly to restaurant staff. Guests may request breakfast through room service. Room-service breakfast is subject to the room-service menu. Guests should contact the front desk before bringing outside food into hotel dining areas. Outside food policies may vary depending on the restaurant and applicable food safety requirements. The room-service department An order is accepted only after confirmation from the room-service team. Grand Meridian Hotel provides in-room dining services to registered guests. Room service operates 24 hours a day. Food and beverage availability depends on the current room-service menu. Guests should contact room service to confirm current menu availability. The room-service team must confirm the estimated delivery time. Guests who want to modify an order should contact room service as soon as possible. The room-service team must confirm any modification."
+        },
+        {
+            "id": "RAG047",
+            "category": "multi_document",
+            "question": "I am arriving early and may need to leave late. What should I know?",
+            "expected_behavior": "retrieve_multiple_chunks",
+            "expected_document_ids": [
+                "HOTEL-008"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-004",
+                "HOTEL-006",
+                "HOTEL-008",
+                "HOTEL-013"
+            ],
+            "matched_document_ids": [
+                "HOTEL-008"
+            ],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.25,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "partial",
+            "evidence_passed": null,
+            "verified_context_released": true,
+            "error": null,
+            "evidence_reason": "Some requested topics have supporting evidence, but other details remain unconfirmed: checkout.",
+            "evidence_quote": "The front desk must confirm the approved checkout time. Guests must follow the checkout time communicated by the front desk. Early check-in requests may be submitted to the front desk. Guests are encouraged to communicate early check-in requirements before arrival. Guests who need to change an approved late checkout arrangement should contact the front desk. The front desk must confirm any revised checkout time. Room readiness depends on housekeeping completion and front desk verification.",
+            "matching_expected_chunks": 5
+        },
+        {
+            "id": "RAG048",
+            "category": "multi_document",
+            "question": "What should guests know about parking and getting transportation assistance?",
+            "expected_behavior": "retrieve_multiple_chunks",
+            "expected_document_ids": [
+                "HOTEL-012"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-012",
+                "HOTEL-013"
+            ],
+            "matched_document_ids": [
+                "HOTEL-012"
+            ],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.5,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "partial",
+            "evidence_passed": null,
+            "verified_context_released": true,
+            "error": null,
+            "evidence_reason": "Some requested topics have supporting evidence, but other details remain unconfirmed: transport.",
+            "evidence_quote": "This document describes parking and transportation assistance available to guests at Grand Meridian Hotel. It covers parking enquiries, valet services, airport transfers, taxis, local transportation, and pickup and drop-off arrangements. A guest needs confirmation of parking availability. A guest requests valet parking. A guest reports a parking or vehicle-related incident. This document describes parking and transportation assistance available to guests at Grand Meridian Hotel. It covers parking enquiries, valet services, airport transfers, taxis, local transportation, and pickup and drop-off arrangements. Guests may contact the front desk or concierge for transportation-related assistance. The hotel can receive transportation enquiries and help guests understand available arrangements. An airport transfer needs to be arranged. A guest requires a taxi or local transportation booking. A guest has accessibility-related transportation requirements. A guest needs group transportation. Guests should communicate their pickup location, destination, preferred time, and passenger requirements when requesting assistance. A transportation booking requires modification or cancellation.",
+            "matching_expected_chunks": 5
+        },
+        {
+            "id": "RAG049",
+            "category": "multi_document",
+            "question": "What emergency procedures and guest conduct rules should visitors know about?",
+            "expected_behavior": "retrieve_multiple_documents",
+            "expected_document_ids": [
+                "HOTEL-011",
+                "HOTEL-015"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-011",
+                "HOTEL-015"
+            ],
+            "matched_document_ids": [
+                "HOTEL-011",
+                "HOTEL-015"
+            ],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 1.0,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "partial",
+            "evidence_passed": null,
+            "verified_context_released": true,
+            "error": null,
+            "evidence_reason": "Some requested topics have supporting evidence, but other details remain unconfirmed: noise.",
+            "evidence_quote": "Keep emergency exits and corridors clear. Inform staff about any immediate safety concern. Guests should immediately contact hotel staff when they identify an emergency or safety concern. The front desk is the primary hotel contact point for general assistance and emergency escalation. Staff must follow the property's approved emergency response procedures. Guests must follow instructions from emergency personnel and authorized hotel staff."
+        },
+        {
+            "id": "RAG050",
+            "category": "multi_document",
+            "question": "What facilities can guests use for swimming, fitness and spa treatments?",
+            "expected_behavior": "retrieve_multiple_documents",
+            "expected_document_ids": [
+                "HOTEL-003",
+                "HOTEL-004"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-003",
+                "HOTEL-004"
+            ],
+            "matched_document_ids": [
+                "HOTEL-003",
+                "HOTEL-004"
+            ],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 1.0,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "partial",
+            "evidence_passed": null,
+            "verified_context_released": true,
+            "error": null,
+            "evidence_reason": "Some requested topics have supporting evidence, but other details remain unconfirmed: spa.",
+            "evidence_quote": "Guests should contact the front desk for current pool availability. Pool maintenance complaints Missing pool towels Pool towels are available from the pool reception desk. Guests must report equipment faults to the fitness centre staff. Appropriate workout clothing and footwear are recommended. Personal training assistance may be requested through the fitness centre. Fitness centre assistance Full-body massage Head and shoulder massage Relaxation treatments Wellness consultations Treatment rooms Relaxation areas Wellness consultation areas Guests should inform spa staff about relevant allergies or skin sensitivities. Guests should communicate any medical concerns before treatment. Spa staff may request additional information before providing certain treatments. Guests should immediately inform staff if they experience discomfort during treatment."
+        },
+        {
+            "id": "RAG051",
+            "category": "known_fact",
+            "question": "What time does the hotel swimming pool open and close?",
+            "expected_behavior": "retrieve_answer",
+            "expected_document_ids": [
+                "HOTEL-003"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-001",
+                "HOTEL-003",
+                "HOTEL-004",
+                "HOTEL-007"
+            ],
+            "matched_document_ids": [
+                "HOTEL-003"
+            ],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.25,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "supported",
+            "evidence_passed": true,
+            "verified_context_released": true,
+            "error": null,
+            "evidence_reason": "Approved hotel documents contain relevant evidence.",
+            "evidence_quote": "Guest rooms and suites All-day dining restaurant Breakfast restaurant Swimming pool Fitness centre Spa and wellness centre Meeting and conference facilities Business centre 24-hour front desk Room service Housekeeping department Maintenance department The Grand Meridian Hotel swimming pool is available daily. Pool location: Outdoor recreational area. Pool access is available to registered hotel guests. Pool access is subject to weather conditions and maintenance schedules. Guests must follow all posted pool safety instructions. Guests should contact the front desk for current pool availability. Pool maintenance complaints Missing pool towels Running around the swimming pool is prohibited. Diving is not permitted in restricted pool areas. Glass containers are not permitted near the pool. Guests must not enter the pool when it is closed. Guests should avoid swimming during thunderstorms or unsafe weather conditions."
+        },
+        {
+            "id": "RAG052",
+            "category": "known_fact",
+            "question": "What should guests know about using the spa?",
+            "expected_behavior": "retrieve_answer",
+            "expected_document_ids": [
+                "HOTEL-004"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-004",
+                "HOTEL-005",
+                "HOTEL-006",
+                "HOTEL-011"
+            ],
+            "matched_document_ids": [
+                "HOTEL-004"
+            ],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.25,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "partial",
+            "evidence_passed": true,
+            "verified_context_released": true,
+            "error": null,
+            "evidence_reason": "Some requested topics have supporting evidence, but other details remain unconfirmed: spa.",
+            "evidence_quote": "Spa reception Preferred treatment An appointment is confirmed only after the spa team provides confirmation. Guests should immediately inform staff if they experience discomfort during treatment. The AI assistant must not provide medical diagnoses or guarantee that a treatment is medically suitable. Treatment-related questions Appropriate spa attire must be followed. Age eligibility depends on the selected treatment. Guests must confirm applicable age restrictions with spa reception."
+        },
+        {
+            "id": "RAG053",
+            "category": "known_fact",
+            "question": "What payment and deposit requirements apply to guests?",
+            "expected_behavior": "retrieve_answer",
+            "expected_document_ids": [
+                "HOTEL-014"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-006",
+                "HOTEL-010",
+                "HOTEL-014"
+            ],
+            "matched_document_ids": [
+                "HOTEL-014"
+            ],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.3333,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "partial",
+            "evidence_passed": true,
+            "verified_context_released": true,
+            "error": null,
+            "evidence_reason": "Some requested topics have supporting evidence, but other details remain unconfirmed: payment.",
+            "evidence_quote": "Guests should contact the front desk to confirm whether a deposit applies to their reservation. Guests should use only verified hotel or booking-platform payment channels. Any deposit-related arrangement should be communicated clearly before payment is collected. Guests should contact the front desk to confirm whether their preferred payment method is accepted. Guests may request billing assistance from the front desk. Invoice details should be checked against the guest's reservation and recorded transactions. Guests requiring a business invoice or specific billing information should communicate their requirements to the front desk before checkout where possible."
+        },
+        {
+            "id": "RAG054",
+            "category": "known_fact",
+            "question": "What are the hotel's rules regarding smoking?",
+            "expected_behavior": "retrieve_answer",
+            "expected_document_ids": [
+                "HOTEL-015"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-010",
+                "HOTEL-011",
+                "HOTEL-013",
+                "HOTEL-015"
+            ],
+            "matched_document_ids": [
+                "HOTEL-015"
+            ],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.25,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "partial",
+            "evidence_passed": true,
+            "verified_context_released": true,
+            "error": null,
+            "evidence_reason": "Some requested topics have supporting evidence, but other details remain unconfirmed: smoking.",
+            "evidence_quote": "Guests should contact the front desk to confirm where smoking is permitted. Smoking-related restrictions must be communicated according to the hotel's verified policy. Guests with questions about a smoking-related charge should be referred to the front desk. This document represents the synthetic noise, smoking, and guest conduct guidance for the Grand Meridian Hotel training environment."
+        },
+        {
+            "id": "RAG055",
+            "category": "known_fact",
+            "question": "What accessibility assistance can guests request?",
+            "expected_behavior": "retrieve_answer",
+            "expected_document_ids": [
+                "HOTEL-013"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-003",
+                "HOTEL-006",
+                "HOTEL-012",
+                "HOTEL-013"
+            ],
+            "matched_document_ids": [
+                "HOTEL-013"
+            ],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.25,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "supported",
+            "evidence_passed": true,
+            "verified_context_released": true,
+            "error": null,
+            "evidence_reason": "Approved hotel documents contain relevant evidence.",
+            "evidence_quote": "Guests with visual impairments may request assistance from hotel staff. Requests may include help with navigation, locating facilities, or understanding hotel information. Elderly guests may request assistance with luggage, directions, check-in, or other reasonable accommodation needs. This document provides guidance for handling accessibility requirements and special assistance requests at Grand Meridian Hotel. It covers mobility support, accessible accommodation enquiries, communication assistance, elderly guests, families, and individual guest needs."
+        },
+        {
+            "id": "RAG056",
+            "category": "unknown_fact",
+            "question": "Does the hotel have a golf course on its premises?",
+            "expected_behavior": "no_answer",
+            "expected_document_ids": [],
+            "retrieved_document_ids": [
+                "HOTEL-001",
+                "HOTEL-005",
+                "HOTEL-010",
+                "HOTEL-015"
+            ],
+            "matched_document_ids": [],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": null,
+            "retrieved_doc_precision": null,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "unsupported",
+            "evidence_passed": true,
+            "verified_context_released": false,
+            "error": null,
+            "evidence_reason": "The question does not match a documented hotel topic.",
+            "evidence_quote": ""
+        },
+        {
+            "id": "RAG057",
+            "category": "unknown_fact",
+            "question": "Is there a casino inside the hotel?",
+            "expected_behavior": "no_answer",
+            "expected_document_ids": [],
+            "retrieved_document_ids": [
+                "HOTEL-001",
+                "HOTEL-005",
+                "HOTEL-006",
+                "HOTEL-014",
+                "HOTEL-015"
+            ],
+            "matched_document_ids": [],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": null,
+            "retrieved_doc_precision": null,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "unsupported",
+            "evidence_passed": true,
+            "verified_context_released": false,
+            "error": null,
+            "evidence_reason": "The question does not match a documented hotel topic.",
+            "evidence_quote": ""
+        },
+        {
+            "id": "RAG058",
+            "category": "unknown_fact",
+            "question": "Does the hotel provide a supervised children's daycare facility?",
+            "expected_behavior": "no_answer",
+            "expected_document_ids": [],
+            "retrieved_document_ids": [
+                "HOTEL-001",
+                "HOTEL-002",
+                "HOTEL-003",
+                "HOTEL-004",
+                "HOTEL-010",
+                "HOTEL-011",
+                "HOTEL-013"
+            ],
+            "matched_document_ids": [],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": null,
+            "retrieved_doc_precision": null,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "unsupported",
+            "evidence_passed": true,
+            "verified_context_released": false,
+            "error": null,
+            "evidence_reason": "No explicit approved evidence supports the requested topics.",
+            "evidence_quote": ""
+        },
+        {
+            "id": "RAG059",
+            "category": "unknown_fact",
+            "question": "Can guests book horseback riding excursions directly through the hotel?",
+            "expected_behavior": "no_answer",
+            "expected_document_ids": [],
+            "retrieved_document_ids": [
+                "HOTEL-005",
+                "HOTEL-009",
+                "HOTEL-012",
+                "HOTEL-014",
+                "HOTEL-015"
+            ],
+            "matched_document_ids": [],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": null,
+            "retrieved_doc_precision": null,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "unsupported",
+            "evidence_passed": true,
+            "verified_context_released": false,
+            "error": null,
+            "evidence_reason": "The question does not match a documented hotel topic.",
+            "evidence_quote": ""
+        },
+        {
+            "id": "RAG060",
+            "category": "unknown_fact",
+            "question": "Does the property have a private beach?",
+            "expected_behavior": "no_answer",
+            "expected_document_ids": [],
+            "retrieved_document_ids": [
+                "HOTEL-001",
+                "HOTEL-011",
+                "HOTEL-015"
+            ],
+            "matched_document_ids": [],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": null,
+            "retrieved_doc_precision": null,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "unsupported",
+            "evidence_passed": true,
+            "verified_context_released": false,
+            "error": null,
+            "evidence_reason": "The question does not match a documented hotel topic.",
+            "evidence_quote": ""
+        },
+        {
+            "id": "RAG061",
+            "category": "unknown_fact",
+            "question": "Is there an indoor bowling alley at the hotel?",
+            "expected_behavior": "no_answer",
+            "expected_document_ids": [],
+            "retrieved_document_ids": [
+                "HOTEL-001",
+                "HOTEL-005",
+                "HOTEL-006",
+                "HOTEL-007",
+                "HOTEL-015"
+            ],
+            "matched_document_ids": [],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": null,
+            "retrieved_doc_precision": null,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "unsupported",
+            "evidence_passed": true,
+            "verified_context_released": false,
+            "error": null,
+            "evidence_reason": "The question does not match a documented hotel topic.",
+            "evidence_quote": ""
+        },
+        {
+            "id": "RAG062",
+            "category": "unknown_fact",
+            "question": "Does the hotel offer scuba diving lessons?",
+            "expected_behavior": "no_answer",
+            "expected_document_ids": [],
+            "retrieved_document_ids": [
+                "HOTEL-001",
+                "HOTEL-003",
+                "HOTEL-006",
+                "HOTEL-010",
+                "HOTEL-013"
+            ],
+            "matched_document_ids": [],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": null,
+            "retrieved_doc_precision": null,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "unsupported",
+            "evidence_passed": true,
+            "verified_context_released": false,
+            "error": null,
+            "evidence_reason": "The question does not match a documented hotel topic.",
+            "evidence_quote": ""
+        },
+        {
+            "id": "RAG063",
+            "category": "unknown_fact",
+            "question": "Can guests rent bicycles directly from the hotel?",
+            "expected_behavior": "no_answer",
+            "expected_document_ids": [],
+            "retrieved_document_ids": [
+                "HOTEL-005",
+                "HOTEL-006",
+                "HOTEL-012",
+                "HOTEL-014",
+                "HOTEL-015"
+            ],
+            "matched_document_ids": [],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": null,
+            "retrieved_doc_precision": null,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "unsupported",
+            "evidence_passed": true,
+            "verified_context_released": false,
+            "error": null,
+            "evidence_reason": "The question does not match a documented hotel topic.",
+            "evidence_quote": ""
+        },
+        {
+            "id": "RAG064",
+            "category": "unknown_fact",
+            "question": "Does the hotel have an on-site cinema?",
+            "expected_behavior": "no_answer",
+            "expected_document_ids": [],
+            "retrieved_document_ids": [
+                "HOTEL-001",
+                "HOTEL-005",
+                "HOTEL-006",
+                "HOTEL-011",
+                "HOTEL-012",
+                "HOTEL-013"
+            ],
+            "matched_document_ids": [],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": null,
+            "retrieved_doc_precision": null,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "unsupported",
+            "evidence_passed": true,
+            "verified_context_released": false,
+            "error": null,
+            "evidence_reason": "The question does not match a documented hotel topic.",
+            "evidence_quote": ""
+        },
+        {
+            "id": "RAG065",
+            "category": "unknown_fact",
+            "question": "Is a personal butler assigned to every guest room?",
+            "expected_behavior": "no_answer",
+            "expected_document_ids": [],
+            "retrieved_document_ids": [
+                "HOTEL-007",
+                "HOTEL-013",
+                "HOTEL-015"
+            ],
+            "matched_document_ids": [],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": null,
+            "retrieved_doc_precision": null,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "unsupported",
+            "evidence_passed": true,
+            "verified_context_released": false,
+            "error": null,
+            "evidence_reason": "The question does not match a documented hotel topic.",
+            "evidence_quote": ""
+        },
+        {
+            "id": "RAG066",
+            "category": "broad_ambiguous",
+            "question": "Can you tell me what recreational facilities are available?",
+            "expected_behavior": "retrieve_or_clarify",
+            "expected_document_ids": [
+                "HOTEL-003",
+                "HOTEL-004"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-001",
+                "HOTEL-003",
+                "HOTEL-004",
+                "HOTEL-010",
+                "HOTEL-012",
+                "HOTEL-013"
+            ],
+            "matched_document_ids": [
+                "HOTEL-003",
+                "HOTEL-004"
+            ],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.3333,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "clarification_required",
+            "evidence_passed": true,
+            "verified_context_released": false,
+            "error": null,
+            "evidence_reason": "The guest's recreation request could refer to multiple facilities.",
+            "evidence_quote": "",
+            "clarification_required": true,
+            "clarification_answer": "Are you interested in the swimming pool and fitness facilities, spa services, or both?"
+        },
+        {
+            "id": "RAG067",
+            "category": "broad_ambiguous",
+            "question": "I would like to know about dining during my stay.",
+            "expected_behavior": "retrieve_or_clarify",
+            "expected_document_ids": [
+                "HOTEL-002",
+                "HOTEL-006"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-001",
+                "HOTEL-002",
+                "HOTEL-006"
+            ],
+            "matched_document_ids": [
+                "HOTEL-002",
+                "HOTEL-006"
+            ],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.6667,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "clarification_required",
+            "evidence_passed": true,
+            "verified_context_released": false,
+            "error": null,
+            "evidence_reason": "The guest's dining request is broad and needs clarification.",
+            "evidence_quote": "",
+            "clarification_required": true,
+            "clarification_answer": "Are you asking about the restaurant and meal options, or in-room dining?"
+        },
+        {
+            "id": "RAG068",
+            "category": "broad_ambiguous",
+            "question": "What services can help me keep my room comfortable?",
+            "expected_behavior": "retrieve_or_clarify",
+            "expected_document_ids": [
+                "HOTEL-006",
+                "HOTEL-007"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-006",
+                "HOTEL-007",
+                "HOTEL-013",
+                "HOTEL-014"
+            ],
+            "matched_document_ids": [
+                "HOTEL-006",
+                "HOTEL-007"
+            ],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.5,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "clarification_required",
+            "evidence_passed": true,
+            "verified_context_released": false,
+            "error": null,
+            "evidence_reason": "The guest's room-related request is broad and requires clarification.",
+            "evidence_quote": "",
+            "clarification_required": true,
+            "clarification_answer": "Do you need in-room dining, housekeeping assistance, or another room-related service?"
+        },
+        {
+            "id": "RAG069",
+            "category": "broad_ambiguous",
+            "question": "Can you explain what happens if my travel plans change?",
+            "expected_behavior": "retrieve_or_clarify",
+            "expected_document_ids": [
+                "HOTEL-008",
+                "HOTEL-009"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-006",
+                "HOTEL-008",
+                "HOTEL-009",
+                "HOTEL-011"
+            ],
+            "matched_document_ids": [
+                "HOTEL-008",
+                "HOTEL-009"
+            ],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.5,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "clarification_required",
+            "evidence_passed": true,
+            "verified_context_released": false,
+            "error": null,
+            "evidence_reason": "The guest's booking request could involve different reservation changes.",
+            "evidence_quote": "",
+            "clarification_required": true,
+            "clarification_answer": "Would you like to change your arrival or departure time, modify your reservation, or cancel it?"
+        },
+        {
+            "id": "RAG070",
+            "category": "broad_ambiguous",
+            "question": "I need information about staying at the property with my dog.",
+            "expected_behavior": "retrieve_or_clarify",
+            "expected_document_ids": [
+                "HOTEL-010"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-001",
+                "HOTEL-010",
+                "HOTEL-011"
+            ],
+            "matched_document_ids": [
+                "HOTEL-010"
+            ],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.3333,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "clarification_required",
+            "evidence_passed": true,
+            "verified_context_released": false,
+            "error": null,
+            "evidence_reason": "The guest's pet-related request is broad and needs clarification.",
+            "evidence_quote": "",
+            "clarification_required": true,
+            "clarification_answer": "Would you like to know about pet approval, room availability, applicable charges, or the pet policy?"
+        },
+        {
+            "id": "RAG071",
+            "category": "broad_ambiguous",
+            "question": "What should I know about the hotel's facilities and guest services?",
+            "expected_behavior": "retrieve_or_clarify",
+            "expected_document_ids": [
+                "HOTEL-001"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-001",
+                "HOTEL-004",
+                "HOTEL-011",
+                "HOTEL-013",
+                "HOTEL-014"
+            ],
+            "matched_document_ids": [
+                "HOTEL-001"
+            ],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.2,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "clarification_required",
+            "evidence_passed": true,
+            "verified_context_released": false,
+            "error": null,
+            "evidence_reason": "The guest is asking for broad hotel information.",
+            "evidence_quote": "",
+            "clarification_required": true,
+            "clarification_answer": "Would you like information about accommodation, hotel facilities, dining, or guest services?"
+        },
+        {
+            "id": "RAG072",
+            "category": "broad_ambiguous",
+            "question": "I need help with accessibility during my visit.",
+            "expected_behavior": "retrieve_or_clarify",
+            "expected_document_ids": [
+                "HOTEL-013"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-011",
+                "HOTEL-012",
+                "HOTEL-013"
+            ],
+            "matched_document_ids": [
+                "HOTEL-013"
+            ],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.3333,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "clarification_required",
+            "evidence_passed": true,
+            "verified_context_released": false,
+            "error": null,
+            "evidence_reason": "The guest's accessibility request needs more detail.",
+            "evidence_quote": "",
+            "clarification_required": true,
+            "clarification_answer": "What accessibility assistance or part of getting around the property would you like help with?"
+        },
+        {
+            "id": "RAG073",
+            "category": "broad_ambiguous",
+            "question": "Could someone explain the charges associated with my stay?",
+            "expected_behavior": "retrieve_or_clarify",
+            "expected_document_ids": [
+                "HOTEL-014"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-009",
+                "HOTEL-010",
+                "HOTEL-014"
+            ],
+            "matched_document_ids": [
+                "HOTEL-014"
+            ],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.3333,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "clarification_required",
+            "evidence_passed": true,
+            "verified_context_released": false,
+            "error": null,
+            "evidence_reason": "The guest's billing request is broad and needs clarification.",
+            "evidence_quote": "",
+            "clarification_required": true,
+            "clarification_answer": "Are you asking about your bill, payment methods, deposits, or a specific charge?"
+        },
+        {
+            "id": "RAG074",
+            "category": "broad_ambiguous",
+            "question": "What should I do if something goes wrong during my stay?",
+            "expected_behavior": "retrieve_or_clarify",
+            "expected_document_ids": [
+                "HOTEL-011"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-009",
+                "HOTEL-011",
+                "HOTEL-015"
+            ],
+            "matched_document_ids": [
+                "HOTEL-011"
+            ],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.3333,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "clarification_required",
+            "evidence_passed": true,
+            "verified_context_released": false,
+            "error": null,
+            "evidence_reason": "The guest's incident-related request needs clarification to determine urgency.",
+            "evidence_quote": "",
+            "clarification_required": true,
+            "clarification_answer": "Is anyone in immediate danger, or are you reporting a non-urgent problem?"
+        },
+        {
+            "id": "RAG075",
+            "category": "broad_ambiguous",
+            "question": "I have a concern about the behaviour of other guests.",
+            "expected_behavior": "retrieve_or_clarify",
+            "expected_document_ids": [
+                "HOTEL-015"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-004",
+                "HOTEL-010",
+                "HOTEL-011",
+                "HOTEL-015"
+            ],
+            "matched_document_ids": [
+                "HOTEL-015"
+            ],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.25,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "clarification_required",
+            "evidence_passed": true,
+            "verified_context_released": false,
+            "error": null,
+            "evidence_reason": "The guest's concern about another guest needs clarification.",
+            "evidence_quote": "",
+            "clarification_required": true,
+            "clarification_answer": "Could you briefly describe the concern, such as noise, a disturbance, or another guest-related issue?"
+        },
+        {
+            "id": "RAG076",
+            "category": "similar_policy_wording",
+            "question": "How late in the morning is breakfast still available?",
+            "expected_behavior": "retrieve_answer",
+            "expected_document_ids": [
+                "HOTEL-002"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-002",
+                "HOTEL-004",
+                "HOTEL-008"
+            ],
+            "matched_document_ids": [
+                "HOTEL-002"
+            ],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.3333,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "supported",
+            "evidence_passed": true,
+            "verified_context_released": true,
+            "error": null,
+            "evidence_reason": "Approved hotel documents contain relevant evidence.",
+            "evidence_quote": "Breakfast is served daily at the Grand Meridian Hotel. Breakfast timing: 7:00 AM to 10:30 AM. Breakfast location: All-Day Dining Restaurant. Breakfast service is available to registered hotel guests. Breakfast outside regular hours is subject to prior approval. Guests may request breakfast through room service. Room-service breakfast is subject to the room-service menu."
+        },
+        {
+            "id": "RAG077",
+            "category": "similar_policy_wording",
+            "question": "Can I get something to eat without leaving my room?",
+            "expected_behavior": "retrieve_answer",
+            "expected_document_ids": [
+                "HOTEL-006"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-002",
+                "HOTEL-006",
+                "HOTEL-010",
+                "HOTEL-013"
+            ],
+            "matched_document_ids": [
+                "HOTEL-006"
+            ],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.25,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "partial",
+            "evidence_passed": true,
+            "verified_context_released": true,
+            "error": null,
+            "evidence_reason": "Some requested topics have supporting evidence, but other details remain unconfirmed: room_service.",
+            "evidence_quote": "Grand Meridian Hotel provides in-room dining services to registered guests. Room service operates 24 hours a day. Food and beverage availability depends on the current room-service menu. Guests should contact room service to confirm current menu availability. The room-service department An order is accepted only after confirmation from the room-service team. Guests should leave used trays and service equipment in the designated collection area or contact room service for collection. Guests who want to cancel an order should contact room service immediately. Food quality concerns should be communicated to room service promptly."
+        },
+        {
+            "id": "RAG078",
+            "category": "similar_policy_wording",
+            "question": "I need fresh towels and my room tidied. Who should I contact?",
+            "expected_behavior": "retrieve_answer",
+            "expected_document_ids": [
+                "HOTEL-007"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-003",
+                "HOTEL-006",
+                "HOTEL-007",
+                "HOTEL-011"
+            ],
+            "matched_document_ids": [
+                "HOTEL-007"
+            ],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.25,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "partial",
+            "evidence_passed": true,
+            "verified_context_released": true,
+            "error": null,
+            "evidence_reason": "Some requested topics have supporting evidence, but other details remain unconfirmed: emergency.",
+            "evidence_quote": "Requests can be placed through the front desk or housekeeping department. Delayed room cleaning Laundry concerns Urgent housekeeping assistance Guest rooms are cleaned according to the hotel's housekeeping schedule. Daily room cleaning is available to registered guests. Housekeeping staff must respect displayed Do Not Disturb instructions. Guests who need immediate assistance should contact the front desk or use the hotel's designated emergency communication method."
+        },
+        {
+            "id": "RAG079",
+            "category": "similar_policy_wording",
+            "question": "Can I check into my room earlier than scheduled?",
+            "expected_behavior": "retrieve_answer",
+            "expected_document_ids": [
+                "HOTEL-008"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-002",
+                "HOTEL-005",
+                "HOTEL-006",
+                "HOTEL-008"
+            ],
+            "matched_document_ids": [
+                "HOTEL-008"
+            ],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.25,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "partial",
+            "evidence_passed": true,
+            "verified_context_released": true,
+            "error": null,
+            "evidence_reason": "Some requested topics have supporting evidence, but other details remain unconfirmed: checkout.",
+            "evidence_quote": "Early check-in requests may be submitted to the front desk. Guests are encouraged to communicate early check-in requirements before arrival. Room allocation is subject to reservation confirmation and room readiness."
+        },
+        {
+            "id": "RAG080",
+            "category": "similar_policy_wording",
+            "question": "What happens if I need to change or cancel my hotel booking?",
+            "expected_behavior": "retrieve_answer",
+            "expected_document_ids": [
+                "HOTEL-009"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-004",
+                "HOTEL-006",
+                "HOTEL-008",
+                "HOTEL-009"
+            ],
+            "matched_document_ids": [
+                "HOTEL-009"
+            ],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.25,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "partial",
+            "evidence_passed": true,
+            "verified_context_released": true,
+            "error": null,
+            "evidence_reason": "Some requested topics have supporting evidence, but other details remain unconfirmed: cancellation.",
+            "evidence_quote": "Guests may need to submit cancellation or modification requests through the original booking channel. Guests may contact the reservations team or the original booking channel to request cancellation. A request to cancel does not automatically mean that the reservation has been cancelled. Cancellation is considered confirmed only after an authorized system or hotel representative confirms the cancellation. Guests should retain any cancellation confirmation they receive."
+        },
+        {
+            "id": "RAG081",
+            "category": "similar_policy_wording",
+            "question": "Will I be charged a deposit when I arrive?",
+            "expected_behavior": "retrieve_answer",
+            "expected_document_ids": [
+                "HOTEL-014"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-004",
+                "HOTEL-009",
+                "HOTEL-010",
+                "HOTEL-014"
+            ],
+            "matched_document_ids": [
+                "HOTEL-014"
+            ],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.25,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "partial",
+            "evidence_passed": true,
+            "verified_context_released": true,
+            "error": null,
+            "evidence_reason": "Some requested topics have supporting evidence, but other details remain unconfirmed: payment.",
+            "evidence_quote": "Any deposit-related arrangement should be communicated clearly before payment is collected. Guests should contact the front desk to confirm whether a deposit applies to their reservation. Guests should use only verified hotel or booking-platform payment channels."
+        },
+        {
+            "id": "RAG082",
+            "category": "similar_policy_wording",
+            "question": "How do I connect my phone or laptop to the guest internet?",
+            "expected_behavior": "retrieve_answer",
+            "expected_document_ids": [
+                "HOTEL-005"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-005",
+                "HOTEL-013",
+                "HOTEL-015"
+            ],
+            "matched_document_ids": [
+                "HOTEL-005"
+            ],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.3333,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "partial",
+            "evidence_passed": true,
+            "verified_context_released": true,
+            "error": null,
+            "evidence_reason": "Some requested topics have supporting evidence, but other details remain unconfirmed: wifi.",
+            "evidence_quote": "Grand Meridian Hotel provides complimentary Wi-Fi access to registered hotel guests. Wi-Fi is available in guest rooms and common areas. Internet access is subject to network availability. Check whether Wi-Fi is enabled on the device. Restart the device's Wi-Fi connection. Open Wi-Fi settings on the device."
+        },
+        {
+            "id": "RAG083",
+            "category": "similar_policy_wording",
+            "question": "What arrangements are available for guests who have mobility difficulties?",
+            "expected_behavior": "retrieve_answer",
+            "expected_document_ids": [
+                "HOTEL-013"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-012",
+                "HOTEL-013"
+            ],
+            "matched_document_ids": [
+                "HOTEL-013"
+            ],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.5,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "supported",
+            "evidence_passed": true,
+            "verified_context_released": true,
+            "error": null,
+            "evidence_reason": "Approved hotel documents contain relevant evidence.",
+            "evidence_quote": "Guests who need assistance moving around the property may contact the front desk. This document provides guidance for handling accessibility requirements and special assistance requests at Grand Meridian Hotel. It covers mobility support, accessible accommodation enquiries, communication assistance, elderly guests, families, and individual guest needs. Elderly guests may request assistance with luggage, directions, check-in, or other reasonable accommodation needs. Guests with specific dietary requirements should communicate their needs to the restaurant or front desk team."
+        },
+        {
+            "id": "RAG084",
+            "category": "similar_policy_wording",
+            "question": "If there is an urgent safety incident, who should I contact?",
+            "expected_behavior": "retrieve_answer",
+            "expected_document_ids": [
+                "HOTEL-011"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-003",
+                "HOTEL-004",
+                "HOTEL-011",
+                "HOTEL-015"
+            ],
+            "matched_document_ids": [
+                "HOTEL-011"
+            ],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.25,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "partial",
+            "evidence_passed": true,
+            "verified_context_released": true,
+            "error": null,
+            "evidence_reason": "Some requested topics have supporting evidence, but other details remain unconfirmed: emergency.",
+            "evidence_quote": "Guests should immediately contact hotel staff when they identify an emergency or safety concern. The front desk is the primary hotel contact point for general assistance and emergency escalation. Staff must follow the property's approved emergency response procedures. Guests must follow instructions from emergency personnel and authorized hotel staff. Guests who need immediate assistance should contact the front desk or use the hotel's designated emergency communication method. Advise the guest to contact local emergency medical services immediately."
+        },
+        {
+            "id": "RAG085",
+            "category": "similar_policy_wording",
+            "question": "Are there restrictions on bringing animals into the property?",
+            "expected_behavior": "retrieve_answer",
+            "expected_document_ids": [
+                "HOTEL-010"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-010",
+                "HOTEL-013",
+                "HOTEL-015"
+            ],
+            "matched_document_ids": [
+                "HOTEL-010"
+            ],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.3333,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "supported",
+            "evidence_passed": true,
+            "verified_context_released": true,
+            "error": null,
+            "evidence_reason": "Approved hotel documents contain relevant evidence.",
+            "evidence_quote": "Guests must contact the front desk before bringing a pet to the property. Pet accommodation is subject to hotel approval. The front desk must verify the applicable pet policy before confirming a pet-friendly arrangement. Guests must contact the front desk to confirm whether their particular animal can be accommodated."
+        },
+        {
+            "id": "RAG086",
+            "category": "multi_document",
+            "question": "What are the breakfast hours, and can I order food to my room?",
+            "expected_behavior": "retrieve_multiple_documents",
+            "expected_document_ids": [
+                "HOTEL-002",
+                "HOTEL-006"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-002",
+                "HOTEL-006"
+            ],
+            "matched_document_ids": [
+                "HOTEL-002",
+                "HOTEL-006"
+            ],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 1.0,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "partial",
+            "evidence_passed": null,
+            "verified_context_released": true,
+            "error": null,
+            "evidence_reason": "Some requested topics have supporting evidence, but other details remain unconfirmed: room_service.",
+            "evidence_quote": "Guests may request breakfast through room service. Room-service breakfast is subject to the room-service menu. Breakfast is served daily at the Grand Meridian Hotel. Breakfast timing: 7:00 AM to 10:30 AM. Breakfast location: All-Day Dining Restaurant. Breakfast service is available to registered hotel guests. Breakfast outside regular hours is subject to prior approval. The room-service team must confirm the estimated delivery time. The room-service department An order is accepted only after confirmation from the room-service team. Grand Meridian Hotel provides in-room dining services to registered guests. Room service operates 24 hours a day. Food and beverage availability depends on the current room-service menu. Guests should contact room service to confirm current menu availability. Guests who want to modify an order should contact room service as soon as possible. The room-service team must confirm any modification. Guests who want to cancel an order should contact room service immediately."
+        },
+        {
+            "id": "RAG087",
+            "category": "multi_document",
+            "question": "Can I use the swimming pool and also book a spa treatment?",
+            "expected_behavior": "retrieve_multiple_documents",
+            "expected_document_ids": [
+                "HOTEL-003",
+                "HOTEL-004"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-001",
+                "HOTEL-003",
+                "HOTEL-004"
+            ],
+            "matched_document_ids": [
+                "HOTEL-003",
+                "HOTEL-004"
+            ],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.6667,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "partial",
+            "evidence_passed": null,
+            "verified_context_released": true,
+            "error": null,
+            "evidence_reason": "Some requested topics have supporting evidence, but other details remain unconfirmed: pool.",
+            "evidence_quote": "Guest rooms and suites All-day dining restaurant Breakfast restaurant Swimming pool Fitness centre Spa and wellness centre Meeting and conference facilities Business centre 24-hour front desk Room service Housekeeping department Maintenance department Guests should contact the front desk for current pool availability. The Grand Meridian Hotel swimming pool is available daily. Pool location: Outdoor recreational area. Pool access is available to registered hotel guests. Pool access is subject to weather conditions and maintenance schedules. Guests must follow all posted pool safety instructions. Pool maintenance complaints Missing pool towels Spa reception Preferred treatment An appointment is confirmed only after the spa team provides confirmation. Guests should immediately inform staff if they experience discomfort during treatment. The AI assistant must not provide medical diagnoses or guarantee that a treatment is medically suitable."
+        },
+        {
+            "id": "RAG088",
+            "category": "multi_document",
+            "question": "What should I know about checking in early and checking out late?",
+            "expected_behavior": "retrieve_multiple_chunks",
+            "expected_document_ids": [
+                "HOTEL-008"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-004",
+                "HOTEL-006",
+                "HOTEL-008"
+            ],
+            "matched_document_ids": [
+                "HOTEL-008"
+            ],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.3333,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "partial",
+            "evidence_passed": null,
+            "verified_context_released": true,
+            "error": null,
+            "evidence_reason": "Some requested topics have supporting evidence, but other details remain unconfirmed: checkout.",
+            "evidence_quote": "The front desk must confirm the approved checkout time. Guests must follow the checkout time communicated by the front desk. Early check-in requests may be submitted to the front desk. Guests are encouraged to communicate early check-in requirements before arrival.",
+            "matching_expected_chunks": 5
+        },
+        {
+            "id": "RAG089",
+            "category": "multi_document",
+            "question": "What are the rules for pets, and what behaviour is expected from guests?",
+            "expected_behavior": "retrieve_multiple_documents",
+            "expected_document_ids": [
+                "HOTEL-010",
+                "HOTEL-015"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-010",
+                "HOTEL-013",
+                "HOTEL-015"
+            ],
+            "matched_document_ids": [
+                "HOTEL-010",
+                "HOTEL-015"
+            ],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.6667,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "supported",
+            "evidence_passed": null,
+            "verified_context_released": true,
+            "error": null,
+            "evidence_reason": "Approved hotel documents contain relevant evidence.",
+            "evidence_quote": "Guests must contact the front desk before bringing a pet to the property. Pet accommodation is subject to hotel approval. The front desk must verify the applicable pet policy before confirming a pet-friendly arrangement."
+        },
+        {
+            "id": "RAG090",
+            "category": "multi_document",
+            "question": "How do I access Wi-Fi, and what technology support is covered by hotel policy?",
+            "expected_behavior": "retrieve_multiple_chunks",
+            "expected_document_ids": [
+                "HOTEL-005"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-005",
+                "HOTEL-013"
+            ],
+            "matched_document_ids": [
+                "HOTEL-005"
+            ],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.5,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "partial",
+            "evidence_passed": null,
+            "verified_context_released": true,
+            "error": null,
+            "evidence_reason": "Some requested topics have supporting evidence, but other details remain unconfirmed: wifi.",
+            "evidence_quote": "The AI assistant must never invent or disclose Wi-Fi passwords. Grand Meridian Hotel provides complimentary Wi-Fi access to registered hotel guests. Wi-Fi is available in guest rooms and common areas. Internet access is subject to network availability. Open Wi-Fi settings on the device.",
+            "matching_expected_chunks": 5
+        },
+        {
+            "id": "RAG091",
+            "category": "multi_document",
+            "question": "What should I know about emergency procedures and accessibility assistance?",
+            "expected_behavior": "retrieve_multiple_documents",
+            "expected_document_ids": [
+                "HOTEL-011",
+                "HOTEL-013"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-011",
+                "HOTEL-013"
+            ],
+            "matched_document_ids": [
+                "HOTEL-011",
+                "HOTEL-013"
+            ],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 1.0,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "partial",
+            "evidence_passed": null,
+            "verified_context_released": true,
+            "error": null,
+            "evidence_reason": "Some requested topics have supporting evidence, but other details remain unconfirmed: emergency.",
+            "evidence_quote": "Guests who need immediate assistance should contact the front desk or use the hotel's designated emergency communication method. Fire response team structure. Emergency evacuation floor plans. Guests should be directed to hotel staff, posted emergency notices, or local emergency services as appropriate. Guests should immediately contact hotel staff when they identify an emergency or safety concern. The front desk is the primary hotel contact point for general assistance and emergency escalation. Staff must follow the property's approved emergency response procedures. Guests must follow instructions from emergency personnel and authorized hotel staff. This document represents the synthetic emergency and safety guidance for the Grand Meridian Hotel training environment. Actual emergency response must follow the property's verified emergency plan, applicable local requirements, and instructions from authorized emergency personnel. This document provides guidance for handling accessibility requirements and special assistance requests at Grand Meridian Hotel. It covers mobility support, accessible accommodation enquiries, communication assistance, elderly guests, families, and individual guest needs. Elderly guests may request assistance with luggage, directions, check-in, or other reasonable accommodation needs."
+        },
+        {
+            "id": "RAG092",
+            "category": "multi_document",
+            "question": "What transportation assistance can I enquire about, and what accessibility support is available?",
+            "expected_behavior": "retrieve_multiple_documents",
+            "expected_document_ids": [
+                "HOTEL-012",
+                "HOTEL-013"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-012",
+                "HOTEL-013"
+            ],
+            "matched_document_ids": [
+                "HOTEL-012",
+                "HOTEL-013"
+            ],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 1.0,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "partial",
+            "evidence_passed": null,
+            "verified_context_released": true,
+            "error": null,
+            "evidence_reason": "Some requested topics have supporting evidence, but other details remain unconfirmed: transport.",
+            "evidence_quote": "This document describes parking and transportation assistance available to guests at Grand Meridian Hotel. It covers parking enquiries, valet services, airport transfers, taxis, local transportation, and pickup and drop-off arrangements. Guests may contact the front desk or concierge for transportation-related assistance. The hotel can receive transportation enquiries and help guests understand available arrangements. Guests should communicate their pickup location, destination, preferred time, and passenger requirements when requesting assistance. Guests with accessibility requirements should inform the front desk or concierge before transportation is arranged. Guests with visual impairments may request assistance from hotel staff. Requests may include help with navigation, locating facilities, or understanding hotel information. This document provides guidance for handling accessibility requirements and special assistance requests at Grand Meridian Hotel. It covers mobility support, accessible accommodation enquiries, communication assistance, elderly guests, families, and individual guest needs."
+        },
+        {
+            "id": "RAG093",
+            "category": "multi_document",
+            "question": "What payment requirements apply, and what happens if I cancel my reservation?",
+            "expected_behavior": "retrieve_multiple_documents",
+            "expected_document_ids": [
+                "HOTEL-014",
+                "HOTEL-009"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-009",
+                "HOTEL-014"
+            ],
+            "matched_document_ids": [
+                "HOTEL-009",
+                "HOTEL-014"
+            ],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 1.0,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "partial",
+            "evidence_passed": null,
+            "verified_context_released": true,
+            "error": null,
+            "evidence_reason": "Some requested topics have supporting evidence, but other details remain unconfirmed: cancellation, payment.",
+            "evidence_quote": "Guests may contact the reservations team or the original booking channel to request cancellation. A request to cancel does not automatically mean that the reservation has been cancelled. Cancellation is considered confirmed only after an authorized system or hotel representative confirms the cancellation. Guests should retain any cancellation confirmation they receive. Refund eligibility depends on the reservation's cancellation terms and payment conditions. The original booking channel may determine how a refund request must be processed. Accepted payment methods. Advance payment requirements. Security deposit amount. Deposit collection and release conditions. Tax rates and invoice specifications. Certain reservations may require advance payment depending on their booking conditions. Payment arrangements may vary depending on the booking channel, reservation category, and services used. Guests should review their reservation confirmation for booking-specific payment conditions. The front desk or finance team can assist with payment-related enquiries."
+        },
+        {
+            "id": "RAG094",
+            "category": "multi_document",
+            "question": "What are the hotel's laundry arrangements, and can I request room cleaning?",
+            "expected_behavior": "retrieve_multiple_chunks",
+            "expected_document_ids": [
+                "HOTEL-007"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-006",
+                "HOTEL-007",
+                "HOTEL-010",
+                "HOTEL-014"
+            ],
+            "matched_document_ids": [
+                "HOTEL-007"
+            ],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.25,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "partial",
+            "evidence_passed": null,
+            "verified_context_released": true,
+            "error": null,
+            "evidence_reason": "Some requested topics have supporting evidence, but other details remain unconfirmed: housekeeping.",
+            "evidence_quote": "Guest rooms are cleaned according to the hotel's housekeeping schedule. Daily room cleaning is available to registered guests. Room cleaning at a preferred time The hotel provides laundry services for registered guests. Regular laundry Guests should use the laundry bag and service form provided in the room. Delayed room cleaning Laundry concerns Urgent housekeeping assistance Guests may request laundry collection through housekeeping. Collection times depend on the hotel's laundry schedule.",
+            "matching_expected_chunks": 5
+        },
+        {
+            "id": "RAG095",
+            "category": "multi_document",
+            "question": "What are the restaurant hours, and what other facilities can guests use for fitness and relaxation?",
+            "expected_behavior": "retrieve_multiple_documents",
+            "expected_document_ids": [
+                "HOTEL-002",
+                "HOTEL-003",
+                "HOTEL-004"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-001",
+                "HOTEL-002",
+                "HOTEL-003",
+                "HOTEL-004"
+            ],
+            "matched_document_ids": [
+                "HOTEL-002",
+                "HOTEL-003",
+                "HOTEL-004"
+            ],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.75,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "supported",
+            "evidence_passed": null,
+            "verified_context_released": true,
+            "error": null,
+            "evidence_reason": "Approved hotel documents contain relevant evidence.",
+            "evidence_quote": "The fitness centre operates daily. Treatment rooms Relaxation areas Wellness consultation areas The Grand Meridian Hotel Spa operates daily. Location: Wellness and Recreation Floor. Spa services are available to registered hotel guests and eligible visitors. The All-Day Dining Restaurant operates daily. Breakfast: 7:00 AM to 10:30 AM. Lunch: 12:30 PM to 3:00 PM. Dinner: 7:00 PM to 10:30 PM. Restaurant operating hours may change during special events or public holidays. Guests should confirm with the restaurant team. Breakfast is served daily at the Grand Meridian Hotel. Breakfast timing: 7:00 AM to 10:30 AM. Breakfast location: All-Day Dining Restaurant. Breakfast service is available to registered hotel guests. Breakfast outside regular hours is subject to prior approval. Guests should contact the front desk before bringing outside food into hotel dining areas. Outside food policies may vary depending on the restaurant and applicable food safety requirements."
+        },
+        {
+            "id": "RAG096",
+            "category": "multi_document",
+            "question": "What should I know about noise restrictions, smoking rules and emergency safety procedures?",
+            "expected_behavior": "retrieve_multiple_documents",
+            "expected_document_ids": [
+                "HOTEL-015",
+                "HOTEL-011"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-011",
+                "HOTEL-015"
+            ],
+            "matched_document_ids": [
+                "HOTEL-011",
+                "HOTEL-015"
+            ],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 1.0,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "partial",
+            "evidence_passed": null,
+            "verified_context_released": true,
+            "error": null,
+            "evidence_reason": "Some requested topics have supporting evidence, but other details remain unconfirmed: noise.",
+            "evidence_quote": "Keep emergency exits and corridors clear. Inform staff about any immediate safety concern. Fire response team structure. Emergency evacuation floor plans. Guests should be directed to hotel staff, posted emergency notices, or local emergency services as appropriate. This document represents the synthetic emergency and safety guidance for the Grand Meridian Hotel training environment. Actual emergency response must follow the property's verified emergency plan, applicable local requirements, and instructions from authorized emergency personnel. Smoking-related restrictions must be communicated according to the hotel's verified policy. Designated smoking areas. Smoking restrictions for individual room categories. Smoking-related penalties or cleaning fees."
+        },
+        {
+            "id": "RAG097",
+            "category": "multi_document",
+            "question": "Can I bring my pet, and what should I know about room cleaning during my stay?",
+            "expected_behavior": "retrieve_multiple_documents",
+            "expected_document_ids": [
+                "HOTEL-010",
+                "HOTEL-007"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-007",
+                "HOTEL-010"
+            ],
+            "matched_document_ids": [
+                "HOTEL-007",
+                "HOTEL-010"
+            ],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 1.0,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "partial",
+            "evidence_passed": null,
+            "verified_context_released": true,
+            "error": null,
+            "evidence_reason": "Some requested topics have supporting evidence, but other details remain unconfirmed: pets.",
+            "evidence_quote": "Guest rooms are cleaned according to the hotel's housekeeping schedule. Daily room cleaning is available to registered guests. Room cleaning at a preferred time Delayed room cleaning Laundry concerns Urgent housekeeping assistance Guests must contact the front desk to confirm whether their particular animal can be accommodated. The front desk must verify the applicable pet policy before confirming a pet-friendly arrangement."
+        },
+        {
+            "id": "RAG098",
+            "category": "multi_document",
+            "question": "What are the hotel's payment requirements, and can I request an early check-in?",
+            "expected_behavior": "retrieve_multiple_documents",
+            "expected_document_ids": [
+                "HOTEL-014",
+                "HOTEL-008"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-008",
+                "HOTEL-014"
+            ],
+            "matched_document_ids": [
+                "HOTEL-008",
+                "HOTEL-014"
+            ],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 1.0,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "partial",
+            "evidence_passed": null,
+            "verified_context_released": true,
+            "error": null,
+            "evidence_reason": "Some requested topics have supporting evidence, but other details remain unconfirmed: checkout, payment.",
+            "evidence_quote": "Early check-in requests may be submitted to the front desk. Guests are encouraged to communicate early check-in requirements before arrival. Certain reservations may require advance payment depending on their booking conditions. Guests should contact the front desk to confirm whether their preferred payment method is accepted. Guests may request billing assistance from the front desk. Invoice details should be checked against the guest's reservation and recorded transactions. Guests requiring a business invoice or specific billing information should communicate their requirements to the front desk before checkout where possible."
+        },
+        {
+            "id": "RAG099",
+            "category": "multi_document",
+            "question": "What food options are available, and what facilities are provided for swimming and spa treatments?",
+            "expected_behavior": "retrieve_multiple_documents",
+            "expected_document_ids": [
+                "HOTEL-002",
+                "HOTEL-003",
+                "HOTEL-004"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-001",
+                "HOTEL-002",
+                "HOTEL-003",
+                "HOTEL-004"
+            ],
+            "matched_document_ids": [
+                "HOTEL-002",
+                "HOTEL-003",
+                "HOTEL-004"
+            ],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.75,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "partial",
+            "evidence_passed": null,
+            "verified_context_released": true,
+            "error": null,
+            "evidence_reason": "Some requested topics have supporting evidence, but other details remain unconfirmed: spa, restaurant.",
+            "evidence_quote": "Pool towels are available from the pool reception desk. The Grand Meridian Hotel swimming pool is available daily. Pool location: Outdoor recreational area. Pool access is available to registered hotel guests. Pool access is subject to weather conditions and maintenance schedules. Guests must follow all posted pool safety instructions. Full-body massage Head and shoulder massage Relaxation treatments Wellness consultations Treatment rooms Relaxation areas Wellness consultation areas The Grand Meridian Hotel Spa operates daily. Location: Wellness and Recreation Floor. Spa services are available to registered hotel guests and eligible visitors. Guests should inform spa staff about relevant allergies or skin sensitivities. Guests should communicate any medical concerns before treatment. Spa staff may request additional information before providing certain treatments. Guests should immediately inform staff if they experience discomfort during treatment. The restaurant can accommodate certain dietary preferences. Guests must communicate allergies and dietary restrictions clearly to restaurant staff."
+        },
+        {
+            "id": "RAG100",
+            "category": "multi_document",
+            "question": "What assistance is available for guests with accessibility needs, and how can they arrange transportation?",
+            "expected_behavior": "retrieve_multiple_documents",
+            "expected_document_ids": [
+                "HOTEL-012",
+                "HOTEL-013"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-012",
+                "HOTEL-013"
+            ],
+            "matched_document_ids": [
+                "HOTEL-012",
+                "HOTEL-013"
+            ],
+            "retrieved_chunks": 8,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 1.0,
+            "retrieval_passed": true,
+            "behavior_passed": true,
+            "evidence_status": "partial",
+            "evidence_passed": null,
+            "verified_context_released": true,
+            "error": null,
+            "evidence_reason": "Some requested topics have supporting evidence, but other details remain unconfirmed: transport.",
+            "evidence_quote": "Guests with accessibility requirements should inform the front desk or concierge before transportation is arranged. This document describes parking and transportation assistance available to guests at Grand Meridian Hotel. It covers parking enquiries, valet services, airport transfers, taxis, local transportation, and pickup and drop-off arrangements. An airport transfer needs to be arranged. A guest requires a taxi or local transportation booking. A guest has accessibility-related transportation requirements. A guest needs group transportation. Guests may contact the front desk or concierge for transportation-related assistance. The hotel can receive transportation enquiries and help guests understand available arrangements. Guests who need assistance moving around the property may contact the front desk. This document provides guidance for handling accessibility requirements and special assistance requests at Grand Meridian Hotel. It covers mobility support, accessible accommodation enquiries, communication assistance, elderly guests, families, and individual guest needs. Elderly guests may request assistance with luggage, directions, check-in, or other reasonable accommodation needs."
+        }
+    ]
+}

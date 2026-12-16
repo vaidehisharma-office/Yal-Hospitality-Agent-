@@ -1,4 +1,6 @@
 .env
+.env.*
+!.env.example
 .venv/
 results/
 __pycache__/
@@ -12,3 +14,7 @@ __pycache__/
 *.db
 *.sqlite3
 yal_agent/day4_tools.py.save
+
+
+# Day 6 - RAG virtual environment
+.venv-rag/

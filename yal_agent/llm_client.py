@@ -1,4 +1,3 @@
-
 import json
 import time
 
@@ -9,55 +8,89 @@ from .prompts import SYSTEM_PROMPT
 from .tool_definitions import TOOL_DEFINITIONS
 
 
-# Connect to OpenRouter
 client = OpenAI(
     base_url=config.OPENROUTER_BASE_URL,
     api_key=config.OPENROUTER_API_KEY,
 )
 
 
-# Existing LLM function
 def call_llm(text: str, model: str | None = None) -> dict:
-    model_name = model or config.MODEL
+    """Call the model with controlled reasoning and validate JSON."""
 
+    model_name = model or config.MODEL
     start_time = time.perf_counter()
 
-    response = client.chat.completions.create(
-        model=model_name,
-        messages=[
-            {"role": "system", "content": SYSTEM_PROMPT},
-            {"role": "user", "content": text},
-        ],
-        temperature=config.TEMPERATURE,
-        max_tokens=config.MAX_TOKENS,
+    for attempt in range(2):
+        response = client.chat.completions.create(
+            model=model_name,
+            messages=[
+                {"role": "system", "content": SYSTEM_PROMPT},
+                {"role": "user", "content": text},
+            ],
+            temperature=config.TEMPERATURE,
+            max_tokens=config.MAX_TOKENS,
+            extra_body={
+                "reasoning": {
+                    "effort": "low"
+                }
+            },
+        )
+
+        if not response.choices:
+            continue
+
+        choice = response.choices[0]
+        message = choice.message
+        content = message.content
+
+        print("DEBUG MODEL:", response.model)
+        print("DEBUG FINISH REASON:", choice.finish_reason)
+
+        if not isinstance(content, str) or not content.strip():
+            if attempt == 0:
+                continue
+
+            raise ValueError(
+                "The model returned an empty response after retry."
+            )
+
+        try:
+            raw = json.loads(content)
+        except json.JSONDecodeError as error:
+            raise ValueError(
+                "The model returned invalid JSON."
+            ) from error
+
+        latency_ms = int(
+            (time.perf_counter() - start_time) * 1000
+        )
+
+        return {
+            "raw": raw,
+            "model": response.model or model_name,
+            "latency_ms": latency_ms,
+            "input_tokens": (
+                response.usage.prompt_tokens
+                if response.usage else 0
+            ),
+            "output_tokens": (
+                response.usage.completion_tokens
+                if response.usage else 0
+            ),
+            "cost": 0.0,
+        }
+
+    raise ValueError(
+        "The model did not return a valid response."
     )
 
-    latency_ms = int(
-        (time.perf_counter() - start_time) * 1000
-    )
-
-    content = response.choices[0].message.content
-    raw = json.loads(content)
-
-    return {
-        "raw": raw,
-        "model": model_name,
-        "latency_ms": latency_ms,
-        "input_tokens": (
-            response.usage.prompt_tokens if response.usage else 0
-        ),
-        "output_tokens": (
-            response.usage.completion_tokens if response.usage else 0
-        ),
-        "cost": 0.0,
-    }
 
 
-# LLM function with tool-calling support
 def call_llm_with_tools(
     text: str,
-    model: str | None = None
+    model: str | None = None,
 ) -> dict:
+    """Call the model with the available backend tools."""
 
     model_name = model or config.MODEL
 
@@ -92,7 +125,6 @@ def call_llm_with_tools(
     )
 
     message = response.choices[0].message
-
     tool_calls = []
 
     if message.tool_calls:
@@ -109,9 +141,11 @@ def call_llm_with_tools(
         "model": model_name,
         "latency_ms": latency_ms,
         "input_tokens": (
-            response.usage.prompt_tokens if response.usage else 0
+            response.usage.prompt_tokens
+            if response.usage else 0
         ),
         "output_tokens": (
-            response.usage.completion_tokens if response.usage else 0
+            response.usage.completion_tokens
+            if response.usage else 0
         ),
     }

@@ -369,5 +369,63 @@ class TestHotelAgent(unittest.TestCase):
         self.assertIn("emergency", result["response"].lower())
 
 
+    @patch("yal_agent.agent.contact_front_desk")
+    @patch("yal_agent.agent.create_maintenance_request")
+    @patch("yal_agent.agent.create_housekeeping_request")
+    @patch("yal_agent.agent.classify")
+    def test_21_clarification_scenarios(
+        self,
+        mock_classify,
+        mock_housekeeping,
+        mock_maintenance,
+        mock_front_desk
+    ):
+        clarification_cases = [
+            "Tell me about the food options here.",
+            "What can I do to relax at the hotel?",
+            "I need some help with my room.",
+            "Can I arrive before the normal time?",
+            "I need to change something about my booking.",
+            "I am travelling with my pet. Can you help?",
+            "What should I know before staying here?",
+            "I need assistance getting around the property.",
+            "I have a question about my bill.",
+            "There is a problem with another guest. What can I do?",
+            "Can you tell me what recreational facilities are available?",
+            "I would like to know about dining during my stay.",
+            "What services can help me keep my room comfortable?",
+            "Can you explain what happens if my travel plans change?",
+            "I need information about staying at the property with my dog.",
+            "What should I know about the hotel's facilities and guest services?",
+            "I need help with accessibility during my visit.",
+            "Could someone explain the charges associated with my stay?",
+            "What should I do if something goes wrong during my stay?",
+            "I have a concern about the behaviour of other guests."
+        ]
+
+        for message in clarification_cases:
+            with self.subTest(message=message):
+                mock_classify.return_value = {
+                    "error": None,
+                    "result": {
+                        "intent": "UNKNOWN",
+                        "needs_clarification": True,
+                        "clarification_question": (
+                            "Could you please provide more details?"
+                        )
+                    }
+                }
+
+                result = handle_guest_request(message, 402)
+
+                self.assertFalse(result["success"])
+                self.assertFalse(result["action_taken"])
+                self.assertTrue(result["response"])
+
+        mock_housekeeping.assert_not_called()
+        mock_maintenance.assert_not_called()
+        mock_front_desk.assert_not_called()
+
+
 if __name__ == "__main__":
     unittest.main()

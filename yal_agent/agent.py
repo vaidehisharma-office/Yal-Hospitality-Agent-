@@ -19,11 +19,11 @@ def handle_guest_request(
         room_number=room_number
     )
 
-    # 2. Understand the guest's intent using Day 1 classifier
+    # 2. Classify the guest's intent
     classification = classify(request.guest_message)
 
-    # 3. Check whether classification failed
-    if classification["error"]:
+    # 3. Handle classification errors
+    if classification.get("error"):
         return {
             "success": False,
             "action_taken": False,
@@ -33,10 +33,11 @@ def handle_guest_request(
             )
         }
 
-    result = classification["result"]
+    result = classification.get("result") or {}
+    intent = result.get("intent")
 
-    # 4. Handle emergencies before all other decisions
-    if result["intent"] == Intent.EMERGENCY.value:
+    # 4. Handle emergencies before normal operations
+    if intent == Intent.EMERGENCY.value:
         return {
             "success": True,
             "action_taken": False,
@@ -50,17 +51,21 @@ def handle_guest_request(
             )
         }
 
-    # 5. Ask for clarification if required
-    if result["needs_clarification"]:
+    # 5. Ask for clarification for UNKNOWN or incomplete requests
+    if (
+        intent == Intent.UNKNOWN.value
+        or result.get("needs_clarification", False)
+    ):
         return {
             "success": False,
             "action_taken": False,
-            "response": result["clarification_question"]
+            "response": (
+                result.get("clarification_question")
+                or "Could you please provide more details so I can assist you?"
+            )
         }
 
-    intent = result["intent"]
-
-    # 6. Select the correct tool
+    # 6. Select the correct hotel operational tool
 
     if intent == Intent.HOUSEKEEPING.value:
 

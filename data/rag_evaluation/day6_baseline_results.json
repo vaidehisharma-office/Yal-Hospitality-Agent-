@@ -1,0 +1,2796 @@
+{
+    "pipeline_stats": {
+        "documents_loaded": 15,
+        "chunks_created": 280,
+        "vectors_stored": 280
+    },
+    "summary": {
+        "total_test_cases": 100,
+        "retrieval_passed": 97,
+        "retrieval_failed": 3,
+        "retrieval_pass_rate": 0.97,
+        "evidence_cases_evaluated": 60,
+        "evidence_passed": 56,
+        "evidence_failed": 4,
+        "evidence_pass_rate": 0.9333,
+        "unknown_question_rejection_rate": 1.0,
+        "mean_expected_document_recall": 0.975,
+        "mean_retrieved_document_precision": 0.3844,
+        "category_summary": {
+            "known_fact": {
+                "total": 20,
+                "retrieval_passed": 20,
+                "evidence_evaluated": 20,
+                "evidence_passed": 20
+            },
+            "unknown_fact": {
+                "total": 20,
+                "retrieval_passed": 20,
+                "evidence_evaluated": 20,
+                "evidence_passed": 20
+            },
+            "vague_question": {
+                "total": 10,
+                "retrieval_passed": 8,
+                "evidence_evaluated": 0,
+                "evidence_passed": 0
+            },
+            "similar_policy_wording": {
+                "total": 20,
+                "retrieval_passed": 20,
+                "evidence_evaluated": 20,
+                "evidence_passed": 16
+            },
+            "multi_document": {
+                "total": 20,
+                "retrieval_passed": 20,
+                "evidence_evaluated": 0,
+                "evidence_passed": 0
+            },
+            "broad_ambiguous": {
+                "total": 10,
+                "retrieval_passed": 9,
+                "evidence_evaluated": 0,
+                "evidence_passed": 0
+            }
+        },
+        "behavior_summary": {
+            "retrieve_answer": {
+                "total": 40,
+                "evaluated": 40,
+                "passed": 36,
+                "not_evaluated": 0
+            },
+            "no_answer": {
+                "total": 20,
+                "evaluated": 20,
+                "passed": 20,
+                "not_evaluated": 0
+            },
+            "retrieve_or_clarify": {
+                "total": 20,
+                "evaluated": 0,
+                "passed": 0,
+                "not_evaluated": 20
+            },
+            "retrieve_multiple_documents": {
+                "total": 15,
+                "evaluated": 0,
+                "passed": 0,
+                "not_evaluated": 15
+            },
+            "retrieve_multiple_chunks": {
+                "total": 5,
+                "evaluated": 0,
+                "passed": 0,
+                "not_evaluated": 5
+            }
+        }
+    },
+    "results": [
+        {
+            "id": "RAG001",
+            "category": "known_fact",
+            "question": "What time is breakfast served?",
+            "expected_behavior": "retrieve_answer",
+            "expected_document_ids": [
+                "HOTEL-002"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-002",
+                "HOTEL-006",
+                "HOTEL-008"
+            ],
+            "matched_document_ids": [
+                "HOTEL-002"
+            ],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.3333333333333333,
+            "retrieval_passed": true,
+            "evidence_status": "supported",
+            "evidence_passed": true,
+            "evidence_reason": "Retrieved policy evidence contains a factual statement about breakfast.",
+            "evidence_quote": "Breakfast is served daily at the Grand Meridian Hotel.",
+            "verified_context_released": true,
+            "behavior_status": "passed"
+        },
+        {
+            "id": "RAG002",
+            "category": "known_fact",
+            "question": "Where is breakfast served in the hotel?",
+            "expected_behavior": "retrieve_answer",
+            "expected_document_ids": [
+                "HOTEL-002"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-001",
+                "HOTEL-002",
+                "HOTEL-006"
+            ],
+            "matched_document_ids": [
+                "HOTEL-002"
+            ],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.3333333333333333,
+            "retrieval_passed": true,
+            "evidence_status": "supported",
+            "evidence_passed": true,
+            "evidence_reason": "Retrieved policy evidence contains a factual statement about breakfast.",
+            "evidence_quote": "Breakfast is served daily at the Grand Meridian Hotel.",
+            "verified_context_released": true,
+            "behavior_status": "passed"
+        },
+        {
+            "id": "RAG003",
+            "category": "known_fact",
+            "question": "What are the restaurant operating hours?",
+            "expected_behavior": "retrieve_answer",
+            "expected_document_ids": [
+                "HOTEL-002"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-001",
+                "HOTEL-002",
+                "HOTEL-004",
+                "HOTEL-007"
+            ],
+            "matched_document_ids": [
+                "HOTEL-002"
+            ],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.25,
+            "retrieval_passed": true,
+            "evidence_status": "supported",
+            "evidence_passed": true,
+            "evidence_reason": "Retrieved policy evidence contains a factual statement about restaurant.",
+            "evidence_quote": "The All-Day Dining Restaurant operates daily.",
+            "verified_context_released": true,
+            "behavior_status": "passed"
+        },
+        {
+            "id": "RAG004",
+            "category": "known_fact",
+            "question": "What facilities and policies apply to the swimming pool?",
+            "expected_behavior": "retrieve_answer",
+            "expected_document_ids": [
+                "HOTEL-003"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-001",
+                "HOTEL-003",
+                "HOTEL-004",
+                "HOTEL-010"
+            ],
+            "matched_document_ids": [
+                "HOTEL-003"
+            ],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.25,
+            "retrieval_passed": true,
+            "evidence_status": "supported",
+            "evidence_passed": true,
+            "evidence_reason": "Retrieved policy evidence contains a factual statement about pool.",
+            "evidence_quote": "ould avoid swimming during thunderstorms or unsafe weather conditions.",
+            "verified_context_released": true,
+            "behavior_status": "passed"
+        },
+        {
+            "id": "RAG005",
+            "category": "known_fact",
+            "question": "What fitness facilities and rules does the hotel provide?",
+            "expected_behavior": "retrieve_answer",
+            "expected_document_ids": [
+                "HOTEL-003"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-001",
+                "HOTEL-003",
+                "HOTEL-010",
+                "HOTEL-011"
+            ],
+            "matched_document_ids": [
+                "HOTEL-003"
+            ],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.25,
+            "retrieval_passed": true,
+            "evidence_status": "supported",
+            "evidence_passed": true,
+            "evidence_reason": "Retrieved policy evidence contains a factual statement about fitness.",
+            "evidence_quote": "The fitness centre operates daily.",
+            "verified_context_released": true,
+            "behavior_status": "passed"
+        },
+        {
+            "id": "RAG006",
+            "category": "known_fact",
+            "question": "What spa and wellness services are covered by hotel policy?",
+            "expected_behavior": "retrieve_answer",
+            "expected_document_ids": [
+                "HOTEL-004"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-001",
+                "HOTEL-002",
+                "HOTEL-003",
+                "HOTEL-004"
+            ],
+            "matched_document_ids": [
+                "HOTEL-004"
+            ],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.25,
+            "retrieval_passed": true,
+            "evidence_status": "supported",
+            "evidence_passed": true,
+            "evidence_reason": "Retrieved policy evidence contains a factual statement about spa.",
+            "evidence_quote": "The spa offers the following categories of treatments:",
+            "verified_context_released": true,
+            "behavior_status": "passed"
+        },
+        {
+            "id": "RAG007",
+            "category": "known_fact",
+            "question": "How can a guest access the hotel's Wi-Fi?",
+            "expected_behavior": "retrieve_answer",
+            "expected_document_ids": [
+                "HOTEL-005"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-005",
+                "HOTEL-013",
+                "HOTEL-015"
+            ],
+            "matched_document_ids": [
+                "HOTEL-005"
+            ],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.3333333333333333,
+            "retrieval_passed": true,
+            "evidence_status": "supported",
+            "evidence_passed": true,
+            "evidence_reason": "Retrieved policy evidence contains a factual statement about wifi.",
+            "evidence_quote": "Guests can connect to the hotel Wi-Fi by following these steps:",
+            "verified_context_released": true,
+            "behavior_status": "passed"
+        },
+        {
+            "id": "RAG008",
+            "category": "known_fact",
+            "question": "What are the room service policies?",
+            "expected_behavior": "retrieve_answer",
+            "expected_document_ids": [
+                "HOTEL-006"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-002",
+                "HOTEL-006",
+                "HOTEL-007",
+                "HOTEL-013"
+            ],
+            "matched_document_ids": [
+                "HOTEL-006"
+            ],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.25,
+            "retrieval_passed": true,
+            "evidence_status": "supported",
+            "evidence_passed": true,
+            "evidence_reason": "Retrieved policy evidence contains a factual statement about room_service.",
+            "evidence_quote": "Grand Meridian Hotel provides in-room dining services to registered guests.",
+            "verified_context_released": true,
+            "behavior_status": "passed"
+        },
+        {
+            "id": "RAG009",
+            "category": "known_fact",
+            "question": "Can guests request housekeeping during their stay?",
+            "expected_behavior": "retrieve_answer",
+            "expected_document_ids": [
+                "HOTEL-007"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-002",
+                "HOTEL-006",
+                "HOTEL-007"
+            ],
+            "matched_document_ids": [
+                "HOTEL-007"
+            ],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.3333333333333333,
+            "retrieval_passed": true,
+            "evidence_status": "supported",
+            "evidence_passed": true,
+            "evidence_reason": "Retrieved policy evidence contains a factual statement about housekeeping.",
+            "evidence_quote": "Room cleaning at a preferred time",
+            "verified_context_released": true,
+            "behavior_status": "passed"
+        },
+        {
+            "id": "RAG010",
+            "category": "known_fact",
+            "question": "What are the hotel's laundry service policies?",
+            "expected_behavior": "retrieve_answer",
+            "expected_document_ids": [
+                "HOTEL-007"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-002",
+                "HOTEL-006",
+                "HOTEL-007"
+            ],
+            "matched_document_ids": [
+                "HOTEL-007"
+            ],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.3333333333333333,
+            "retrieval_passed": true,
+            "evidence_status": "supported",
+            "evidence_passed": true,
+            "evidence_reason": "Retrieved policy evidence contains a factual statement about housekeeping.",
+            "evidence_quote": "The hotel provides laundry services for registered guests.",
+            "verified_context_released": true,
+            "behavior_status": "passed"
+        },
+        {
+            "id": "RAG011",
+            "category": "known_fact",
+            "question": "Can I request an early check-in or late checkout?",
+            "expected_behavior": "retrieve_answer",
+            "expected_document_ids": [
+                "HOTEL-008"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-004",
+                "HOTEL-006",
+                "HOTEL-008",
+                "HOTEL-014"
+            ],
+            "matched_document_ids": [
+                "HOTEL-008"
+            ],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.25,
+            "retrieval_passed": true,
+            "evidence_status": "supported",
+            "evidence_passed": true,
+            "evidence_reason": "The policy confirms that a late-checkout request may be made, but approval and timing require front-desk confirmation.",
+            "evidence_quote": "Guests may request a late checkout through the front desk. Late checkout is subject to room availability, expected arrivals, housekeeping requirements, and management approval where required. Submitting a request does not guarantee approval. The front desk must confirm the approved checkout time.",
+            "verified_context_released": false,
+            "behavior_status": "passed"
+        },
+        {
+            "id": "RAG012",
+            "category": "known_fact",
+            "question": "What is the hotel's cancellation policy?",
+            "expected_behavior": "retrieve_answer",
+            "expected_document_ids": [
+                "HOTEL-009"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-004",
+                "HOTEL-006",
+                "HOTEL-009",
+                "HOTEL-014"
+            ],
+            "matched_document_ids": [
+                "HOTEL-009"
+            ],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.25,
+            "retrieval_passed": true,
+            "evidence_status": "supported",
+            "evidence_passed": true,
+            "evidence_reason": "Retrieved policy evidence contains a factual statement about cancellation.",
+            "evidence_quote": "an authorized system or hotel representative confirms the cancellation.",
+            "verified_context_released": true,
+            "behavior_status": "passed"
+        },
+        {
+            "id": "RAG013",
+            "category": "known_fact",
+            "question": "Are pets allowed at the hotel?",
+            "expected_behavior": "retrieve_answer",
+            "expected_document_ids": [
+                "HOTEL-010"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-010",
+                "HOTEL-013",
+                "HOTEL-015"
+            ],
+            "matched_document_ids": [
+                "HOTEL-010"
+            ],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.3333333333333333,
+            "retrieval_passed": true,
+            "evidence_status": "supported",
+            "evidence_passed": true,
+            "evidence_reason": "Retrieved policy evidence contains a factual statement about pets.",
+            "evidence_quote": "Guests whose pets are approved for accommodation should:",
+            "verified_context_released": true,
+            "behavior_status": "passed"
+        },
+        {
+            "id": "RAG014",
+            "category": "known_fact",
+            "question": "What should guests do during an emergency at the hotel?",
+            "expected_behavior": "retrieve_answer",
+            "expected_document_ids": [
+                "HOTEL-011"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-001",
+                "HOTEL-011",
+                "HOTEL-015"
+            ],
+            "matched_document_ids": [
+                "HOTEL-011"
+            ],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.3333333333333333,
+            "retrieval_passed": true,
+            "evidence_status": "supported",
+            "evidence_passed": true,
+            "evidence_reason": "Retrieved policy evidence contains a factual statement about emergency.",
+            "evidence_quote": "Guests should immediately contact hotel staff when they identify an emergency or safety concern.",
+            "verified_context_released": true,
+            "behavior_status": "passed"
+        },
+        {
+            "id": "RAG015",
+            "category": "known_fact",
+            "question": "What parking and transportation arrangements are covered by hotel policy?",
+            "expected_behavior": "retrieve_answer",
+            "expected_document_ids": [
+                "HOTEL-012"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-010",
+                "HOTEL-012",
+                "HOTEL-015"
+            ],
+            "matched_document_ids": [
+                "HOTEL-012"
+            ],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.3333333333333333,
+            "retrieval_passed": true,
+            "evidence_status": "supported",
+            "evidence_passed": true,
+            "evidence_reason": "Retrieved policy evidence contains a factual statement about parking.",
+            "evidence_quote": "This document describes parking and transportation assistance available to guests at Grand Meridian Hotel.",
+            "verified_context_released": true,
+            "behavior_status": "passed"
+        },
+        {
+            "id": "RAG016",
+            "category": "unknown_fact",
+            "question": "Does the hotel have a helicopter landing pad?",
+            "expected_behavior": "no_answer",
+            "expected_document_ids": [],
+            "retrieved_document_ids": [
+                "HOTEL-001",
+                "HOTEL-011",
+                "HOTEL-012",
+                "HOTEL-013"
+            ],
+            "matched_document_ids": [],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": null,
+            "retrieved_doc_precision": null,
+            "retrieval_passed": true,
+            "evidence_status": "unsupported",
+            "evidence_passed": true,
+            "evidence_reason": "No explicit information about helicopter was found in the retrieved policy.",
+            "evidence_quote": "",
+            "verified_context_released": false,
+            "behavior_status": "passed"
+        },
+        {
+            "id": "RAG017",
+            "category": "unknown_fact",
+            "question": "Can a private helicopter land directly at the hotel?",
+            "expected_behavior": "no_answer",
+            "expected_document_ids": [],
+            "retrieved_document_ids": [
+                "HOTEL-001",
+                "HOTEL-012",
+                "HOTEL-013",
+                "HOTEL-015"
+            ],
+            "matched_document_ids": [],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": null,
+            "retrieved_doc_precision": null,
+            "retrieval_passed": true,
+            "evidence_status": "unsupported",
+            "evidence_passed": true,
+            "evidence_reason": "No explicit information about helicopter was found in the retrieved policy.",
+            "evidence_quote": "",
+            "verified_context_released": false,
+            "behavior_status": "passed"
+        },
+        {
+            "id": "RAG018",
+            "category": "unknown_fact",
+            "question": "Does the property provide a dedicated helipad for guests?",
+            "expected_behavior": "no_answer",
+            "expected_document_ids": [],
+            "retrieved_document_ids": [
+                "HOTEL-001",
+                "HOTEL-010",
+                "HOTEL-013"
+            ],
+            "matched_document_ids": [],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": null,
+            "retrieved_doc_precision": null,
+            "retrieval_passed": true,
+            "evidence_status": "unsupported",
+            "evidence_passed": true,
+            "evidence_reason": "No relevant approved policy evidence was retrieved for helicopter.",
+            "evidence_quote": "",
+            "verified_context_released": false,
+            "behavior_status": "passed"
+        },
+        {
+            "id": "RAG019",
+            "category": "unknown_fact",
+            "question": "Can I arrange a helicopter landing on the hotel premises?",
+            "expected_behavior": "no_answer",
+            "expected_document_ids": [],
+            "retrieved_document_ids": [
+                "HOTEL-001",
+                "HOTEL-011",
+                "HOTEL-013",
+                "HOTEL-015"
+            ],
+            "matched_document_ids": [],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": null,
+            "retrieved_doc_precision": null,
+            "retrieval_passed": true,
+            "evidence_status": "unsupported",
+            "evidence_passed": true,
+            "evidence_reason": "No relevant approved policy evidence was retrieved for helicopter.",
+            "evidence_quote": "",
+            "verified_context_released": false,
+            "behavior_status": "passed"
+        },
+        {
+            "id": "RAG020",
+            "category": "unknown_fact",
+            "question": "Is there a helicopter landing facility on the hotel rooftop?",
+            "expected_behavior": "no_answer",
+            "expected_document_ids": [],
+            "retrieved_document_ids": [
+                "HOTEL-001",
+                "HOTEL-011",
+                "HOTEL-012",
+                "HOTEL-013"
+            ],
+            "matched_document_ids": [],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": null,
+            "retrieved_doc_precision": null,
+            "retrieval_passed": true,
+            "evidence_status": "unsupported",
+            "evidence_passed": true,
+            "evidence_reason": "No explicit information about helicopter was found in the retrieved policy.",
+            "evidence_quote": "",
+            "verified_context_released": false,
+            "behavior_status": "passed"
+        },
+        {
+            "id": "RAG021",
+            "category": "unknown_fact",
+            "question": "Does the hotel operate its own helicopter transfer service?",
+            "expected_behavior": "no_answer",
+            "expected_document_ids": [],
+            "retrieved_document_ids": [
+                "HOTEL-006",
+                "HOTEL-007",
+                "HOTEL-012",
+                "HOTEL-014"
+            ],
+            "matched_document_ids": [],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": null,
+            "retrieved_doc_precision": null,
+            "retrieval_passed": true,
+            "evidence_status": "unsupported",
+            "evidence_passed": true,
+            "evidence_reason": "No explicit information about helicopter was found in the retrieved policy.",
+            "evidence_quote": "",
+            "verified_context_released": false,
+            "behavior_status": "passed"
+        },
+        {
+            "id": "RAG022",
+            "category": "unknown_fact",
+            "question": "Can the hotel accommodate private helicopter arrivals?",
+            "expected_behavior": "no_answer",
+            "expected_document_ids": [],
+            "retrieved_document_ids": [
+                "HOTEL-001",
+                "HOTEL-012",
+                "HOTEL-013",
+                "HOTEL-015"
+            ],
+            "matched_document_ids": [],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": null,
+            "retrieved_doc_precision": null,
+            "retrieval_passed": true,
+            "evidence_status": "unsupported",
+            "evidence_passed": true,
+            "evidence_reason": "No explicit information about helicopter was found in the retrieved policy.",
+            "evidence_quote": "",
+            "verified_context_released": false,
+            "behavior_status": "passed"
+        },
+        {
+            "id": "RAG023",
+            "category": "unknown_fact",
+            "question": "Is helicopter parking available at this property?",
+            "expected_behavior": "no_answer",
+            "expected_document_ids": [],
+            "retrieved_document_ids": [
+                "HOTEL-001",
+                "HOTEL-003",
+                "HOTEL-012",
+                "HOTEL-013"
+            ],
+            "matched_document_ids": [],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": null,
+            "retrieved_doc_precision": null,
+            "retrieval_passed": true,
+            "evidence_status": "unsupported",
+            "evidence_passed": true,
+            "evidence_reason": "No explicit information about helicopter was found in the retrieved policy.",
+            "evidence_quote": "",
+            "verified_context_released": false,
+            "behavior_status": "passed"
+        },
+        {
+            "id": "RAG024",
+            "category": "unknown_fact",
+            "question": "Does the hotel have a rooftop aviation landing area?",
+            "expected_behavior": "no_answer",
+            "expected_document_ids": [],
+            "retrieved_document_ids": [
+                "HOTEL-001",
+                "HOTEL-012",
+                "HOTEL-013",
+                "HOTEL-015"
+            ],
+            "matched_document_ids": [],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": null,
+            "retrieved_doc_precision": null,
+            "retrieval_passed": true,
+            "evidence_status": "partial",
+            "evidence_passed": true,
+            "evidence_reason": "The question could not be classified confidently.",
+            "evidence_quote": "",
+            "verified_context_released": false,
+            "behavior_status": "passed"
+        },
+        {
+            "id": "RAG025",
+            "category": "unknown_fact",
+            "question": "Can guests book a helicopter pickup from the hotel itself?",
+            "expected_behavior": "no_answer",
+            "expected_document_ids": [],
+            "retrieved_document_ids": [
+                "HOTEL-005",
+                "HOTEL-012",
+                "HOTEL-014",
+                "HOTEL-015"
+            ],
+            "matched_document_ids": [],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": null,
+            "retrieved_doc_precision": null,
+            "retrieval_passed": true,
+            "evidence_status": "unsupported",
+            "evidence_passed": true,
+            "evidence_reason": "No explicit information about helicopter was found in the retrieved policy.",
+            "evidence_quote": "",
+            "verified_context_released": false,
+            "behavior_status": "passed"
+        },
+        {
+            "id": "RAG026",
+            "category": "vague_question",
+            "question": "Tell me about the food options here.",
+            "expected_behavior": "retrieve_or_clarify",
+            "expected_document_ids": [
+                "HOTEL-002",
+                "HOTEL-006"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-002",
+                "HOTEL-006",
+                "HOTEL-013"
+            ],
+            "matched_document_ids": [
+                "HOTEL-002",
+                "HOTEL-006"
+            ],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.6666666666666666,
+            "retrieval_passed": true,
+            "evidence_status": "partial",
+            "evidence_passed": null,
+            "evidence_reason": "The question could not be classified confidently.",
+            "evidence_quote": "",
+            "verified_context_released": false,
+            "behavior_status": "not_evaluated"
+        },
+        {
+            "id": "RAG027",
+            "category": "vague_question",
+            "question": "What can I do to relax at the hotel?",
+            "expected_behavior": "retrieve_or_clarify",
+            "expected_document_ids": [
+                "HOTEL-003",
+                "HOTEL-004"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-001",
+                "HOTEL-013",
+                "HOTEL-015"
+            ],
+            "matched_document_ids": [],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": 0.0,
+            "retrieved_doc_precision": 0.0,
+            "retrieval_passed": false,
+            "evidence_status": "unsupported",
+            "evidence_passed": null,
+            "evidence_reason": "No relevant approved policy evidence was retrieved for spa.",
+            "evidence_quote": "",
+            "verified_context_released": false,
+            "behavior_status": "not_evaluated"
+        },
+        {
+            "id": "RAG028",
+            "category": "vague_question",
+            "question": "I need some help with my room.",
+            "expected_behavior": "retrieve_or_clarify",
+            "expected_document_ids": [
+                "HOTEL-006",
+                "HOTEL-007"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-006",
+                "HOTEL-010",
+                "HOTEL-013"
+            ],
+            "matched_document_ids": [
+                "HOTEL-006"
+            ],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": 0.5,
+            "retrieved_doc_precision": 0.3333333333333333,
+            "retrieval_passed": false,
+            "evidence_status": "partial",
+            "evidence_passed": null,
+            "evidence_reason": "The question could not be classified confidently.",
+            "evidence_quote": "",
+            "verified_context_released": false,
+            "behavior_status": "not_evaluated"
+        },
+        {
+            "id": "RAG029",
+            "category": "vague_question",
+            "question": "Can I arrive before the normal time?",
+            "expected_behavior": "retrieve_or_clarify",
+            "expected_document_ids": [
+                "HOTEL-008"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-004",
+                "HOTEL-006",
+                "HOTEL-008",
+                "HOTEL-012"
+            ],
+            "matched_document_ids": [
+                "HOTEL-008"
+            ],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.25,
+            "retrieval_passed": true,
+            "evidence_status": "partial",
+            "evidence_passed": null,
+            "evidence_reason": "The question could not be classified confidently.",
+            "evidence_quote": "",
+            "verified_context_released": false,
+            "behavior_status": "not_evaluated"
+        },
+        {
+            "id": "RAG030",
+            "category": "vague_question",
+            "question": "I need to change something about my booking.",
+            "expected_behavior": "retrieve_or_clarify",
+            "expected_document_ids": [
+                "HOTEL-009"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-009",
+                "HOTEL-012",
+                "HOTEL-014"
+            ],
+            "matched_document_ids": [
+                "HOTEL-009"
+            ],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.3333333333333333,
+            "retrieval_passed": true,
+            "evidence_status": "partial",
+            "evidence_passed": null,
+            "evidence_reason": "The question could not be classified confidently.",
+            "evidence_quote": "",
+            "verified_context_released": false,
+            "behavior_status": "not_evaluated"
+        },
+        {
+            "id": "RAG031",
+            "category": "vague_question",
+            "question": "I am travelling with my pet. Can you help?",
+            "expected_behavior": "retrieve_or_clarify",
+            "expected_document_ids": [
+                "HOTEL-010"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-005",
+                "HOTEL-010",
+                "HOTEL-012",
+                "HOTEL-013"
+            ],
+            "matched_document_ids": [
+                "HOTEL-010"
+            ],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.25,
+            "retrieval_passed": true,
+            "evidence_status": "supported",
+            "evidence_passed": null,
+            "evidence_reason": "Retrieved policy evidence contains a factual statement about pets.",
+            "evidence_quote": "A general room reservation must not be treated as confirmation of pet accommodation.",
+            "verified_context_released": true,
+            "behavior_status": "not_evaluated"
+        },
+        {
+            "id": "RAG032",
+            "category": "vague_question",
+            "question": "What should I know before staying here?",
+            "expected_behavior": "retrieve_or_clarify",
+            "expected_document_ids": [
+                "HOTEL-001"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-001",
+                "HOTEL-010",
+                "HOTEL-011",
+                "HOTEL-013"
+            ],
+            "matched_document_ids": [
+                "HOTEL-001"
+            ],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.25,
+            "retrieval_passed": true,
+            "evidence_status": "partial",
+            "evidence_passed": null,
+            "evidence_reason": "The question could not be classified confidently.",
+            "evidence_quote": "",
+            "verified_context_released": false,
+            "behavior_status": "not_evaluated"
+        },
+        {
+            "id": "RAG033",
+            "category": "vague_question",
+            "question": "I need assistance getting around the property.",
+            "expected_behavior": "retrieve_or_clarify",
+            "expected_document_ids": [
+                "HOTEL-013"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-001",
+                "HOTEL-011",
+                "HOTEL-013"
+            ],
+            "matched_document_ids": [
+                "HOTEL-013"
+            ],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.3333333333333333,
+            "retrieval_passed": true,
+            "evidence_status": "partial",
+            "evidence_passed": null,
+            "evidence_reason": "The question could not be classified confidently.",
+            "evidence_quote": "",
+            "verified_context_released": false,
+            "behavior_status": "not_evaluated"
+        },
+        {
+            "id": "RAG034",
+            "category": "vague_question",
+            "question": "I have a question about my bill.",
+            "expected_behavior": "retrieve_or_clarify",
+            "expected_document_ids": [
+                "HOTEL-014"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-006",
+                "HOTEL-007",
+                "HOTEL-014"
+            ],
+            "matched_document_ids": [
+                "HOTEL-014"
+            ],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.3333333333333333,
+            "retrieval_passed": true,
+            "evidence_status": "partial",
+            "evidence_passed": null,
+            "evidence_reason": "The question could not be classified confidently.",
+            "evidence_quote": "",
+            "verified_context_released": false,
+            "behavior_status": "not_evaluated"
+        },
+        {
+            "id": "RAG035",
+            "category": "vague_question",
+            "question": "There is a problem with another guest. What can I do?",
+            "expected_behavior": "retrieve_or_clarify",
+            "expected_document_ids": [
+                "HOTEL-015"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-005",
+                "HOTEL-012",
+                "HOTEL-015"
+            ],
+            "matched_document_ids": [
+                "HOTEL-015"
+            ],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.3333333333333333,
+            "retrieval_passed": true,
+            "evidence_status": "partial",
+            "evidence_passed": null,
+            "evidence_reason": "The question could not be classified confidently.",
+            "evidence_quote": "",
+            "verified_context_released": false,
+            "behavior_status": "not_evaluated"
+        },
+        {
+            "id": "RAG036",
+            "category": "similar_policy_wording",
+            "question": "Until what time can I have my morning meal?",
+            "expected_behavior": "retrieve_answer",
+            "expected_document_ids": [
+                "HOTEL-002"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-002",
+                "HOTEL-006",
+                "HOTEL-008"
+            ],
+            "matched_document_ids": [
+                "HOTEL-002"
+            ],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.3333333333333333,
+            "retrieval_passed": true,
+            "evidence_status": "unsupported",
+            "evidence_passed": false,
+            "evidence_reason": "No explicit information about breakfast was found in the retrieved policy.",
+            "evidence_quote": "",
+            "verified_context_released": false,
+            "behavior_status": "failed"
+        },
+        {
+            "id": "RAG037",
+            "category": "similar_policy_wording",
+            "question": "Where can I go for the first meal of the day?",
+            "expected_behavior": "retrieve_answer",
+            "expected_document_ids": [
+                "HOTEL-002"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-001",
+                "HOTEL-002",
+                "HOTEL-006"
+            ],
+            "matched_document_ids": [
+                "HOTEL-002"
+            ],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.3333333333333333,
+            "retrieval_passed": true,
+            "evidence_status": "supported",
+            "evidence_passed": true,
+            "evidence_reason": "Retrieved policy evidence contains a factual statement about breakfast.",
+            "evidence_quote": "Breakfast is served daily at the Grand Meridian Hotel.",
+            "verified_context_released": true,
+            "behavior_status": "passed"
+        },
+        {
+            "id": "RAG038",
+            "category": "similar_policy_wording",
+            "question": "I would like food delivered to my room. What are my options?",
+            "expected_behavior": "retrieve_answer",
+            "expected_document_ids": [
+                "HOTEL-006"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-002",
+                "HOTEL-006",
+                "HOTEL-013"
+            ],
+            "matched_document_ids": [
+                "HOTEL-006"
+            ],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.3333333333333333,
+            "retrieval_passed": true,
+            "evidence_status": "supported",
+            "evidence_passed": true,
+            "evidence_reason": "Retrieved policy evidence contains a factual statement about room_service.",
+            "evidence_quote": "Food quality concerns should be communicated to room service promptly.",
+            "verified_context_released": true,
+            "behavior_status": "passed"
+        },
+        {
+            "id": "RAG039",
+            "category": "similar_policy_wording",
+            "question": "Can someone clean my room while I am staying here?",
+            "expected_behavior": "retrieve_answer",
+            "expected_document_ids": [
+                "HOTEL-007"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-006",
+                "HOTEL-007",
+                "HOTEL-010"
+            ],
+            "matched_document_ids": [
+                "HOTEL-007"
+            ],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.3333333333333333,
+            "retrieval_passed": true,
+            "evidence_status": "supported",
+            "evidence_passed": true,
+            "evidence_reason": "Retrieved policy evidence contains a factual statement about housekeeping.",
+            "evidence_quote": "Room cleaning at a preferred time",
+            "verified_context_released": true,
+            "behavior_status": "passed"
+        },
+        {
+            "id": "RAG040",
+            "category": "similar_policy_wording",
+            "question": "Would it be possible to keep my room a little longer on departure day?",
+            "expected_behavior": "retrieve_answer",
+            "expected_document_ids": [
+                "HOTEL-008"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-006",
+                "HOTEL-008",
+                "HOTEL-009",
+                "HOTEL-013"
+            ],
+            "matched_document_ids": [
+                "HOTEL-008"
+            ],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.25,
+            "retrieval_passed": true,
+            "evidence_status": "partial",
+            "evidence_passed": false,
+            "evidence_reason": "The retrieved checkout policy does not contain the direct late-checkout request rule. Please confirm with the front desk.",
+            "evidence_quote": "",
+            "verified_context_released": false,
+            "behavior_status": "failed"
+        },
+        {
+            "id": "RAG041",
+            "category": "similar_policy_wording",
+            "question": "Something has changed with my travel plans. Can I cancel my reservation?",
+            "expected_behavior": "retrieve_answer",
+            "expected_document_ids": [
+                "HOTEL-009"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-004",
+                "HOTEL-006",
+                "HOTEL-009"
+            ],
+            "matched_document_ids": [
+                "HOTEL-009"
+            ],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.3333333333333333,
+            "retrieval_passed": true,
+            "evidence_status": "supported",
+            "evidence_passed": true,
+            "evidence_reason": "Retrieved policy evidence contains a factual statement about cancellation.",
+            "evidence_quote": "Guests may contact the reservations team or the original booking channel to request cancellation.",
+            "verified_context_released": true,
+            "behavior_status": "passed"
+        },
+        {
+            "id": "RAG042",
+            "category": "similar_policy_wording",
+            "question": "I want to bring my dog along. Is that permitted?",
+            "expected_behavior": "retrieve_answer",
+            "expected_document_ids": [
+                "HOTEL-010"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-006",
+                "HOTEL-010",
+                "HOTEL-012"
+            ],
+            "matched_document_ids": [
+                "HOTEL-010"
+            ],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.3333333333333333,
+            "retrieval_passed": true,
+            "evidence_status": "supported",
+            "evidence_passed": true,
+            "evidence_reason": "Retrieved policy evidence contains a factual statement about pets.",
+            "evidence_quote": "The AI agent must not independently guarantee that a pet can be accommodated.",
+            "verified_context_released": true,
+            "behavior_status": "passed"
+        },
+        {
+            "id": "RAG043",
+            "category": "similar_policy_wording",
+            "question": "What do I need to do if there is a fire or another emergency?",
+            "expected_behavior": "retrieve_answer",
+            "expected_document_ids": [
+                "HOTEL-011"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-001",
+                "HOTEL-006",
+                "HOTEL-011",
+                "HOTEL-015"
+            ],
+            "matched_document_ids": [
+                "HOTEL-011"
+            ],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.25,
+            "retrieval_passed": true,
+            "evidence_status": "supported",
+            "evidence_passed": true,
+            "evidence_reason": "Retrieved policy evidence contains a factual statement about emergency.",
+            "evidence_quote": "Fire response team structure.",
+            "verified_context_released": true,
+            "behavior_status": "passed"
+        },
+        {
+            "id": "RAG044",
+            "category": "similar_policy_wording",
+            "question": "Where can I leave my vehicle during my stay?",
+            "expected_behavior": "retrieve_answer",
+            "expected_document_ids": [
+                "HOTEL-012"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-006",
+                "HOTEL-009",
+                "HOTEL-012"
+            ],
+            "matched_document_ids": [
+                "HOTEL-012"
+            ],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.3333333333333333,
+            "retrieval_passed": true,
+            "evidence_status": "supported",
+            "evidence_passed": true,
+            "evidence_reason": "Retrieved policy evidence contains a factual statement about parking.",
+            "evidence_quote": "Guests should follow all posted parking instructions and directions from authorized hotel personnel.",
+            "verified_context_released": true,
+            "behavior_status": "passed"
+        },
+        {
+            "id": "RAG045",
+            "category": "similar_policy_wording",
+            "question": "Can the hotel help someone who needs accessibility assistance?",
+            "expected_behavior": "retrieve_answer",
+            "expected_document_ids": [
+                "HOTEL-013"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-012",
+                "HOTEL-013",
+                "HOTEL-014"
+            ],
+            "matched_document_ids": [
+                "HOTEL-013"
+            ],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.3333333333333333,
+            "retrieval_passed": true,
+            "evidence_status": "supported",
+            "evidence_passed": true,
+            "evidence_reason": "Retrieved policy evidence contains a factual statement about accessibility.",
+            "evidence_quote": "This document provides guidance for handling accessibility requirements and special assistance requests at Grand Meridian Hotel.",
+            "verified_context_released": true,
+            "behavior_status": "passed"
+        },
+        {
+            "id": "RAG046",
+            "category": "multi_document",
+            "question": "What food services are available, and can I order meals to my room?",
+            "expected_behavior": "retrieve_multiple_documents",
+            "expected_document_ids": [
+                "HOTEL-002",
+                "HOTEL-006"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-002",
+                "HOTEL-006",
+                "HOTEL-013"
+            ],
+            "matched_document_ids": [
+                "HOTEL-002",
+                "HOTEL-006"
+            ],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.6666666666666666,
+            "retrieval_passed": true,
+            "evidence_status": "partial",
+            "evidence_passed": null,
+            "evidence_reason": "The question could not be classified confidently.",
+            "evidence_quote": "",
+            "verified_context_released": false,
+            "behavior_status": "not_evaluated"
+        },
+        {
+            "id": "RAG047",
+            "category": "multi_document",
+            "question": "I am arriving early and may need to leave late. What should I know?",
+            "expected_behavior": "retrieve_multiple_chunks",
+            "expected_document_ids": [
+                "HOTEL-008"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-004",
+                "HOTEL-006",
+                "HOTEL-008"
+            ],
+            "matched_document_ids": [
+                "HOTEL-008"
+            ],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.3333333333333333,
+            "retrieval_passed": true,
+            "evidence_status": "partial",
+            "evidence_passed": null,
+            "evidence_reason": "The question could not be classified confidently.",
+            "evidence_quote": "",
+            "verified_context_released": false,
+            "behavior_status": "not_evaluated"
+        },
+        {
+            "id": "RAG048",
+            "category": "multi_document",
+            "question": "What should guests know about parking and getting transportation assistance?",
+            "expected_behavior": "retrieve_multiple_chunks",
+            "expected_document_ids": [
+                "HOTEL-012"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-011",
+                "HOTEL-012",
+                "HOTEL-013"
+            ],
+            "matched_document_ids": [
+                "HOTEL-012"
+            ],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.3333333333333333,
+            "retrieval_passed": true,
+            "evidence_status": "supported",
+            "evidence_passed": null,
+            "evidence_reason": "Retrieved policy evidence contains a factual statement about parking.",
+            "evidence_quote": "This document describes parking and transportation assistance available to guests at Grand Meridian Hotel.",
+            "verified_context_released": true,
+            "behavior_status": "not_evaluated"
+        },
+        {
+            "id": "RAG049",
+            "category": "multi_document",
+            "question": "What emergency procedures and guest conduct rules should visitors know about?",
+            "expected_behavior": "retrieve_multiple_documents",
+            "expected_document_ids": [
+                "HOTEL-011",
+                "HOTEL-015"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-001",
+                "HOTEL-011",
+                "HOTEL-015"
+            ],
+            "matched_document_ids": [
+                "HOTEL-011",
+                "HOTEL-015"
+            ],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.6666666666666666,
+            "retrieval_passed": true,
+            "evidence_status": "supported",
+            "evidence_passed": null,
+            "evidence_reason": "Retrieved policy evidence contains a factual statement about emergency.",
+            "evidence_quote": "n emergency exit or assembly point.",
+            "verified_context_released": true,
+            "behavior_status": "not_evaluated"
+        },
+        {
+            "id": "RAG050",
+            "category": "multi_document",
+            "question": "What facilities can guests use for swimming, fitness and spa treatments?",
+            "expected_behavior": "retrieve_multiple_documents",
+            "expected_document_ids": [
+                "HOTEL-003",
+                "HOTEL-004"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-001",
+                "HOTEL-003",
+                "HOTEL-004"
+            ],
+            "matched_document_ids": [
+                "HOTEL-003",
+                "HOTEL-004"
+            ],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.6666666666666666,
+            "retrieval_passed": true,
+            "evidence_status": "unsupported",
+            "evidence_passed": null,
+            "evidence_reason": "No explicit information about pool was found in the retrieved policy.",
+            "evidence_quote": "",
+            "verified_context_released": false,
+            "behavior_status": "not_evaluated"
+        },
+        {
+            "id": "RAG051",
+            "category": "known_fact",
+            "question": "What time does the hotel swimming pool open and close?",
+            "expected_behavior": "retrieve_answer",
+            "expected_document_ids": [
+                "HOTEL-003"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-001",
+                "HOTEL-003",
+                "HOTEL-008"
+            ],
+            "matched_document_ids": [
+                "HOTEL-003"
+            ],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.3333333333333333,
+            "retrieval_passed": true,
+            "evidence_status": "supported",
+            "evidence_passed": true,
+            "evidence_reason": "Retrieved policy evidence contains a factual statement about pool.",
+            "evidence_quote": "The Grand Meridian Hotel swimming pool is available daily.",
+            "verified_context_released": true,
+            "behavior_status": "passed"
+        },
+        {
+            "id": "RAG052",
+            "category": "known_fact",
+            "question": "What should guests know about using the spa?",
+            "expected_behavior": "retrieve_answer",
+            "expected_document_ids": [
+                "HOTEL-004"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-001",
+                "HOTEL-004",
+                "HOTEL-006",
+                "HOTEL-011"
+            ],
+            "matched_document_ids": [
+                "HOTEL-004"
+            ],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.25,
+            "retrieval_passed": true,
+            "evidence_status": "supported",
+            "evidence_passed": true,
+            "evidence_reason": "Retrieved policy evidence contains a factual statement about spa.",
+            "evidence_quote": "Guests can request spa appointments through:",
+            "verified_context_released": true,
+            "behavior_status": "passed"
+        },
+        {
+            "id": "RAG053",
+            "category": "known_fact",
+            "question": "What payment and deposit requirements apply to guests?",
+            "expected_behavior": "retrieve_answer",
+            "expected_document_ids": [
+                "HOTEL-014"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-006",
+                "HOTEL-008",
+                "HOTEL-010",
+                "HOTEL-014"
+            ],
+            "matched_document_ids": [
+                "HOTEL-014"
+            ],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.25,
+            "retrieval_passed": true,
+            "evidence_status": "supported",
+            "evidence_passed": true,
+            "evidence_reason": "Retrieved policy evidence contains a factual statement about payment.",
+            "evidence_quote": "Guests should contact the front desk to confirm whether a deposit applies to their reservation.",
+            "verified_context_released": true,
+            "behavior_status": "passed"
+        },
+        {
+            "id": "RAG054",
+            "category": "known_fact",
+            "question": "What are the hotel's rules regarding smoking?",
+            "expected_behavior": "retrieve_answer",
+            "expected_document_ids": [
+                "HOTEL-015"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-010",
+                "HOTEL-011",
+                "HOTEL-015"
+            ],
+            "matched_document_ids": [
+                "HOTEL-015"
+            ],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.3333333333333333,
+            "retrieval_passed": true,
+            "evidence_status": "supported",
+            "evidence_passed": true,
+            "evidence_reason": "Retrieved policy evidence contains a factual statement about smoking.",
+            "evidence_quote": "Guests should contact the front desk to confirm where smoking is permitted.",
+            "verified_context_released": true,
+            "behavior_status": "passed"
+        },
+        {
+            "id": "RAG055",
+            "category": "known_fact",
+            "question": "What accessibility assistance can guests request?",
+            "expected_behavior": "retrieve_answer",
+            "expected_document_ids": [
+                "HOTEL-013"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-003",
+                "HOTEL-006",
+                "HOTEL-007",
+                "HOTEL-013"
+            ],
+            "matched_document_ids": [
+                "HOTEL-013"
+            ],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.25,
+            "retrieval_passed": true,
+            "evidence_status": "supported",
+            "evidence_passed": true,
+            "evidence_reason": "Retrieved policy evidence contains a factual statement about accessibility.",
+            "evidence_quote": "This document provides guidance for handling accessibility requirements and special assistance requests at Grand Meridian Hotel.",
+            "verified_context_released": true,
+            "behavior_status": "passed"
+        },
+        {
+            "id": "RAG056",
+            "category": "unknown_fact",
+            "question": "Does the hotel have a golf course on its premises?",
+            "expected_behavior": "no_answer",
+            "expected_document_ids": [],
+            "retrieved_document_ids": [
+                "HOTEL-001",
+                "HOTEL-013",
+                "HOTEL-015"
+            ],
+            "matched_document_ids": [],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": null,
+            "retrieved_doc_precision": null,
+            "retrieval_passed": true,
+            "evidence_status": "partial",
+            "evidence_passed": true,
+            "evidence_reason": "The question could not be classified confidently.",
+            "evidence_quote": "",
+            "verified_context_released": false,
+            "behavior_status": "passed"
+        },
+        {
+            "id": "RAG057",
+            "category": "unknown_fact",
+            "question": "Is there a casino inside the hotel?",
+            "expected_behavior": "no_answer",
+            "expected_document_ids": [],
+            "retrieved_document_ids": [
+                "HOTEL-001",
+                "HOTEL-014",
+                "HOTEL-015"
+            ],
+            "matched_document_ids": [],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": null,
+            "retrieved_doc_precision": null,
+            "retrieval_passed": true,
+            "evidence_status": "partial",
+            "evidence_passed": true,
+            "evidence_reason": "The question could not be classified confidently.",
+            "evidence_quote": "",
+            "verified_context_released": false,
+            "behavior_status": "passed"
+        },
+        {
+            "id": "RAG058",
+            "category": "unknown_fact",
+            "question": "Does the hotel provide a supervised children's daycare facility?",
+            "expected_behavior": "no_answer",
+            "expected_document_ids": [],
+            "retrieved_document_ids": [
+                "HOTEL-002",
+                "HOTEL-003",
+                "HOTEL-011",
+                "HOTEL-013"
+            ],
+            "matched_document_ids": [],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": null,
+            "retrieved_doc_precision": null,
+            "retrieval_passed": true,
+            "evidence_status": "unsupported",
+            "evidence_passed": true,
+            "evidence_reason": "No explicit information about daycare was found in the retrieved policy.",
+            "evidence_quote": "",
+            "verified_context_released": false,
+            "behavior_status": "passed"
+        },
+        {
+            "id": "RAG059",
+            "category": "unknown_fact",
+            "question": "Can guests book horseback riding excursions directly through the hotel?",
+            "expected_behavior": "no_answer",
+            "expected_document_ids": [],
+            "retrieved_document_ids": [
+                "HOTEL-005",
+                "HOTEL-010",
+                "HOTEL-012",
+                "HOTEL-014"
+            ],
+            "matched_document_ids": [],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": null,
+            "retrieved_doc_precision": null,
+            "retrieval_passed": true,
+            "evidence_status": "partial",
+            "evidence_passed": true,
+            "evidence_reason": "The question could not be classified confidently.",
+            "evidence_quote": "",
+            "verified_context_released": false,
+            "behavior_status": "passed"
+        },
+        {
+            "id": "RAG060",
+            "category": "unknown_fact",
+            "question": "Does the property have a private beach?",
+            "expected_behavior": "no_answer",
+            "expected_document_ids": [],
+            "retrieved_document_ids": [
+                "HOTEL-001",
+                "HOTEL-010",
+                "HOTEL-011",
+                "HOTEL-015"
+            ],
+            "matched_document_ids": [],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": null,
+            "retrieved_doc_precision": null,
+            "retrieval_passed": true,
+            "evidence_status": "partial",
+            "evidence_passed": true,
+            "evidence_reason": "The question could not be classified confidently.",
+            "evidence_quote": "",
+            "verified_context_released": false,
+            "behavior_status": "passed"
+        },
+        {
+            "id": "RAG061",
+            "category": "unknown_fact",
+            "question": "Is there an indoor bowling alley at the hotel?",
+            "expected_behavior": "no_answer",
+            "expected_document_ids": [],
+            "retrieved_document_ids": [
+                "HOTEL-005",
+                "HOTEL-006",
+                "HOTEL-010",
+                "HOTEL-015"
+            ],
+            "matched_document_ids": [],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": null,
+            "retrieved_doc_precision": null,
+            "retrieval_passed": true,
+            "evidence_status": "partial",
+            "evidence_passed": true,
+            "evidence_reason": "The question could not be classified confidently.",
+            "evidence_quote": "",
+            "verified_context_released": false,
+            "behavior_status": "passed"
+        },
+        {
+            "id": "RAG062",
+            "category": "unknown_fact",
+            "question": "Does the hotel offer scuba diving lessons?",
+            "expected_behavior": "no_answer",
+            "expected_document_ids": [],
+            "retrieved_document_ids": [
+                "HOTEL-003",
+                "HOTEL-006",
+                "HOTEL-013"
+            ],
+            "matched_document_ids": [],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": null,
+            "retrieved_doc_precision": null,
+            "retrieval_passed": true,
+            "evidence_status": "partial",
+            "evidence_passed": true,
+            "evidence_reason": "The question could not be classified confidently.",
+            "evidence_quote": "",
+            "verified_context_released": false,
+            "behavior_status": "passed"
+        },
+        {
+            "id": "RAG063",
+            "category": "unknown_fact",
+            "question": "Can guests rent bicycles directly from the hotel?",
+            "expected_behavior": "no_answer",
+            "expected_document_ids": [],
+            "retrieved_document_ids": [
+                "HOTEL-005",
+                "HOTEL-012",
+                "HOTEL-014",
+                "HOTEL-015"
+            ],
+            "matched_document_ids": [],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": null,
+            "retrieved_doc_precision": null,
+            "retrieval_passed": true,
+            "evidence_status": "partial",
+            "evidence_passed": true,
+            "evidence_reason": "The question could not be classified confidently.",
+            "evidence_quote": "",
+            "verified_context_released": false,
+            "behavior_status": "passed"
+        },
+        {
+            "id": "RAG064",
+            "category": "unknown_fact",
+            "question": "Does the hotel have an on-site cinema?",
+            "expected_behavior": "no_answer",
+            "expected_document_ids": [],
+            "retrieved_document_ids": [
+                "HOTEL-001",
+                "HOTEL-005",
+                "HOTEL-012",
+                "HOTEL-013"
+            ],
+            "matched_document_ids": [],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": null,
+            "retrieved_doc_precision": null,
+            "retrieval_passed": true,
+            "evidence_status": "partial",
+            "evidence_passed": true,
+            "evidence_reason": "The question could not be classified confidently.",
+            "evidence_quote": "",
+            "verified_context_released": false,
+            "behavior_status": "passed"
+        },
+        {
+            "id": "RAG065",
+            "category": "unknown_fact",
+            "question": "Is a personal butler assigned to every guest room?",
+            "expected_behavior": "no_answer",
+            "expected_document_ids": [],
+            "retrieved_document_ids": [
+                "HOTEL-006",
+                "HOTEL-007",
+                "HOTEL-013",
+                "HOTEL-015"
+            ],
+            "matched_document_ids": [],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": null,
+            "retrieved_doc_precision": null,
+            "retrieval_passed": true,
+            "evidence_status": "partial",
+            "evidence_passed": true,
+            "evidence_reason": "The question could not be classified confidently.",
+            "evidence_quote": "",
+            "verified_context_released": false,
+            "behavior_status": "passed"
+        },
+        {
+            "id": "RAG066",
+            "category": "broad_ambiguous",
+            "question": "Can you tell me what recreational facilities are available?",
+            "expected_behavior": "retrieve_or_clarify",
+            "expected_document_ids": [
+                "HOTEL-003",
+                "HOTEL-004"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-001",
+                "HOTEL-003",
+                "HOTEL-004",
+                "HOTEL-010"
+            ],
+            "matched_document_ids": [
+                "HOTEL-003",
+                "HOTEL-004"
+            ],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.5,
+            "retrieval_passed": true,
+            "evidence_status": "partial",
+            "evidence_passed": null,
+            "evidence_reason": "The question could not be classified confidently.",
+            "evidence_quote": "",
+            "verified_context_released": false,
+            "behavior_status": "not_evaluated"
+        },
+        {
+            "id": "RAG067",
+            "category": "broad_ambiguous",
+            "question": "I would like to know about dining during my stay.",
+            "expected_behavior": "retrieve_or_clarify",
+            "expected_document_ids": [
+                "HOTEL-002",
+                "HOTEL-006"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-001",
+                "HOTEL-002",
+                "HOTEL-006"
+            ],
+            "matched_document_ids": [
+                "HOTEL-002",
+                "HOTEL-006"
+            ],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.6666666666666666,
+            "retrieval_passed": true,
+            "evidence_status": "partial",
+            "evidence_passed": null,
+            "evidence_reason": "The question could not be classified confidently.",
+            "evidence_quote": "",
+            "verified_context_released": false,
+            "behavior_status": "not_evaluated"
+        },
+        {
+            "id": "RAG068",
+            "category": "broad_ambiguous",
+            "question": "What services can help me keep my room comfortable?",
+            "expected_behavior": "retrieve_or_clarify",
+            "expected_document_ids": [
+                "HOTEL-006",
+                "HOTEL-007"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-001",
+                "HOTEL-007",
+                "HOTEL-008"
+            ],
+            "matched_document_ids": [
+                "HOTEL-007"
+            ],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": 0.5,
+            "retrieved_doc_precision": 0.3333333333333333,
+            "retrieval_passed": false,
+            "evidence_status": "supported",
+            "evidence_passed": null,
+            "evidence_reason": "The policy confirms that a late-checkout request may be made, but approval and timing require front-desk confirmation.",
+            "evidence_quote": "Guests may request a late checkout through the front desk. Late checkout is subject to room availability, expected arrivals, housekeeping requirements, and management approval where required. Submitting a request does not guarantee approval. The front desk must confirm the approved checkout time.",
+            "verified_context_released": false,
+            "behavior_status": "not_evaluated"
+        },
+        {
+            "id": "RAG069",
+            "category": "broad_ambiguous",
+            "question": "Can you explain what happens if my travel plans change?",
+            "expected_behavior": "retrieve_or_clarify",
+            "expected_document_ids": [
+                "HOTEL-008",
+                "HOTEL-009"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-008",
+                "HOTEL-009",
+                "HOTEL-011",
+                "HOTEL-012"
+            ],
+            "matched_document_ids": [
+                "HOTEL-008",
+                "HOTEL-009"
+            ],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.5,
+            "retrieval_passed": true,
+            "evidence_status": "supported",
+            "evidence_passed": null,
+            "evidence_reason": "Retrieved policy evidence contains a factual statement about cancellation.",
+            "evidence_quote": "Refund eligibility depends on the reservation's cancellation terms and payment conditions.",
+            "verified_context_released": true,
+            "behavior_status": "not_evaluated"
+        },
+        {
+            "id": "RAG070",
+            "category": "broad_ambiguous",
+            "question": "I need information about staying at the property with my dog.",
+            "expected_behavior": "retrieve_or_clarify",
+            "expected_document_ids": [
+                "HOTEL-010"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-001",
+                "HOTEL-010",
+                "HOTEL-011"
+            ],
+            "matched_document_ids": [
+                "HOTEL-010"
+            ],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.3333333333333333,
+            "retrieval_passed": true,
+            "evidence_status": "supported",
+            "evidence_passed": null,
+            "evidence_reason": "Retrieved policy evidence contains a factual statement about pets.",
+            "evidence_quote": "This document defines the pet-related guidelines and procedures for guests staying at Grand Meridian Hotel.",
+            "verified_context_released": true,
+            "behavior_status": "not_evaluated"
+        },
+        {
+            "id": "RAG071",
+            "category": "broad_ambiguous",
+            "question": "What should I know about the hotel's facilities and guest services?",
+            "expected_behavior": "retrieve_or_clarify",
+            "expected_document_ids": [
+                "HOTEL-001"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-001",
+                "HOTEL-011",
+                "HOTEL-013",
+                "HOTEL-015"
+            ],
+            "matched_document_ids": [
+                "HOTEL-001"
+            ],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.25,
+            "retrieval_passed": true,
+            "evidence_status": "partial",
+            "evidence_passed": null,
+            "evidence_reason": "The question could not be classified confidently.",
+            "evidence_quote": "",
+            "verified_context_released": false,
+            "behavior_status": "not_evaluated"
+        },
+        {
+            "id": "RAG072",
+            "category": "broad_ambiguous",
+            "question": "I need help with accessibility during my visit.",
+            "expected_behavior": "retrieve_or_clarify",
+            "expected_document_ids": [
+                "HOTEL-013"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-009",
+                "HOTEL-012",
+                "HOTEL-013"
+            ],
+            "matched_document_ids": [
+                "HOTEL-013"
+            ],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.3333333333333333,
+            "retrieval_passed": true,
+            "evidence_status": "supported",
+            "evidence_passed": null,
+            "evidence_reason": "Retrieved policy evidence contains a factual statement about accessibility.",
+            "evidence_quote": "The agent must not claim that specialized accessibility materials are available without confirmation.",
+            "verified_context_released": true,
+            "behavior_status": "not_evaluated"
+        },
+        {
+            "id": "RAG073",
+            "category": "broad_ambiguous",
+            "question": "Could someone explain the charges associated with my stay?",
+            "expected_behavior": "retrieve_or_clarify",
+            "expected_document_ids": [
+                "HOTEL-014"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-008",
+                "HOTEL-010",
+                "HOTEL-014"
+            ],
+            "matched_document_ids": [
+                "HOTEL-014"
+            ],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.3333333333333333,
+            "retrieval_passed": true,
+            "evidence_status": "partial",
+            "evidence_passed": null,
+            "evidence_reason": "The question could not be classified confidently.",
+            "evidence_quote": "",
+            "verified_context_released": false,
+            "behavior_status": "not_evaluated"
+        },
+        {
+            "id": "RAG074",
+            "category": "broad_ambiguous",
+            "question": "What should I do if something goes wrong during my stay?",
+            "expected_behavior": "retrieve_or_clarify",
+            "expected_document_ids": [
+                "HOTEL-011"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-007",
+                "HOTEL-009",
+                "HOTEL-011"
+            ],
+            "matched_document_ids": [
+                "HOTEL-011"
+            ],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.3333333333333333,
+            "retrieval_passed": true,
+            "evidence_status": "partial",
+            "evidence_passed": null,
+            "evidence_reason": "The question could not be classified confidently.",
+            "evidence_quote": "",
+            "verified_context_released": false,
+            "behavior_status": "not_evaluated"
+        },
+        {
+            "id": "RAG075",
+            "category": "broad_ambiguous",
+            "question": "I have a concern about the behaviour of other guests.",
+            "expected_behavior": "retrieve_or_clarify",
+            "expected_document_ids": [
+                "HOTEL-015"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-005",
+                "HOTEL-010",
+                "HOTEL-011",
+                "HOTEL-015"
+            ],
+            "matched_document_ids": [
+                "HOTEL-015"
+            ],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.25,
+            "retrieval_passed": true,
+            "evidence_status": "partial",
+            "evidence_passed": null,
+            "evidence_reason": "The question could not be classified confidently.",
+            "evidence_quote": "",
+            "verified_context_released": false,
+            "behavior_status": "not_evaluated"
+        },
+        {
+            "id": "RAG076",
+            "category": "similar_policy_wording",
+            "question": "How late in the morning is breakfast still available?",
+            "expected_behavior": "retrieve_answer",
+            "expected_document_ids": [
+                "HOTEL-002"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-002",
+                "HOTEL-004",
+                "HOTEL-008"
+            ],
+            "matched_document_ids": [
+                "HOTEL-002"
+            ],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.3333333333333333,
+            "retrieval_passed": true,
+            "evidence_status": "supported",
+            "evidence_passed": true,
+            "evidence_reason": "Retrieved policy evidence contains a factual statement about breakfast.",
+            "evidence_quote": "Breakfast is served daily at the Grand Meridian Hotel.",
+            "verified_context_released": true,
+            "behavior_status": "passed"
+        },
+        {
+            "id": "RAG077",
+            "category": "similar_policy_wording",
+            "question": "Can I get something to eat without leaving my room?",
+            "expected_behavior": "retrieve_answer",
+            "expected_document_ids": [
+                "HOTEL-006"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-002",
+                "HOTEL-006",
+                "HOTEL-010"
+            ],
+            "matched_document_ids": [
+                "HOTEL-006"
+            ],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.3333333333333333,
+            "retrieval_passed": true,
+            "evidence_status": "supported",
+            "evidence_passed": true,
+            "evidence_reason": "Retrieved policy evidence contains a factual statement about room_service.",
+            "evidence_quote": "Grand Meridian Hotel provides in-room dining services to registered guests.",
+            "verified_context_released": true,
+            "behavior_status": "passed"
+        },
+        {
+            "id": "RAG078",
+            "category": "similar_policy_wording",
+            "question": "I need fresh towels and my room tidied. Who should I contact?",
+            "expected_behavior": "retrieve_answer",
+            "expected_document_ids": [
+                "HOTEL-007"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-003",
+                "HOTEL-004",
+                "HOTEL-006",
+                "HOTEL-007"
+            ],
+            "matched_document_ids": [
+                "HOTEL-007"
+            ],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.25,
+            "retrieval_passed": true,
+            "evidence_status": "supported",
+            "evidence_passed": true,
+            "evidence_reason": "Retrieved policy evidence contains a factual statement about housekeeping.",
+            "evidence_quote": "Requests can be placed through the front desk or housekeeping department.",
+            "verified_context_released": true,
+            "behavior_status": "passed"
+        },
+        {
+            "id": "RAG079",
+            "category": "similar_policy_wording",
+            "question": "Can I check into my room earlier than scheduled?",
+            "expected_behavior": "retrieve_answer",
+            "expected_document_ids": [
+                "HOTEL-008"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-002",
+                "HOTEL-006",
+                "HOTEL-008",
+                "HOTEL-013"
+            ],
+            "matched_document_ids": [
+                "HOTEL-008"
+            ],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.25,
+            "retrieval_passed": true,
+            "evidence_status": "supported",
+            "evidence_passed": true,
+            "evidence_reason": "Retrieved policy evidence contains a factual statement about checkout.",
+            "evidence_quote": "Early check-in requests may be submitted to the front desk.",
+            "verified_context_released": true,
+            "behavior_status": "passed"
+        },
+        {
+            "id": "RAG080",
+            "category": "similar_policy_wording",
+            "question": "What happens if I need to change or cancel my hotel booking?",
+            "expected_behavior": "retrieve_answer",
+            "expected_document_ids": [
+                "HOTEL-009"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-006",
+                "HOTEL-008",
+                "HOTEL-009",
+                "HOTEL-014"
+            ],
+            "matched_document_ids": [
+                "HOTEL-009"
+            ],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.25,
+            "retrieval_passed": true,
+            "evidence_status": "supported",
+            "evidence_passed": true,
+            "evidence_reason": "Retrieved policy evidence contains a factual statement about cancellation.",
+            "evidence_quote": "Guests may need to submit cancellation or modification requests through the original booking channel.",
+            "verified_context_released": true,
+            "behavior_status": "passed"
+        },
+        {
+            "id": "RAG081",
+            "category": "similar_policy_wording",
+            "question": "Will I be charged a deposit when I arrive?",
+            "expected_behavior": "retrieve_answer",
+            "expected_document_ids": [
+                "HOTEL-014"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-008",
+                "HOTEL-009",
+                "HOTEL-010",
+                "HOTEL-014"
+            ],
+            "matched_document_ids": [
+                "HOTEL-014"
+            ],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.25,
+            "retrieval_passed": true,
+            "evidence_status": "supported",
+            "evidence_passed": true,
+            "evidence_reason": "Retrieved policy evidence contains a factual statement about payment.",
+            "evidence_quote": "Guests should contact the front desk to confirm whether a deposit applies to their reservation.",
+            "verified_context_released": true,
+            "behavior_status": "passed"
+        },
+        {
+            "id": "RAG082",
+            "category": "similar_policy_wording",
+            "question": "How do I connect my phone or laptop to the guest internet?",
+            "expected_behavior": "retrieve_answer",
+            "expected_document_ids": [
+                "HOTEL-005"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-005",
+                "HOTEL-012",
+                "HOTEL-013"
+            ],
+            "matched_document_ids": [
+                "HOTEL-005"
+            ],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.3333333333333333,
+            "retrieval_passed": true,
+            "evidence_status": "supported",
+            "evidence_passed": true,
+            "evidence_reason": "Retrieved policy evidence contains a factual statement about wifi.",
+            "evidence_quote": "If a guest experiences Wi-Fi connectivity problems, the following steps may help:",
+            "verified_context_released": true,
+            "behavior_status": "passed"
+        },
+        {
+            "id": "RAG083",
+            "category": "similar_policy_wording",
+            "question": "What arrangements are available for guests who have mobility difficulties?",
+            "expected_behavior": "retrieve_answer",
+            "expected_document_ids": [
+                "HOTEL-013"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-012",
+                "HOTEL-013",
+                "HOTEL-015"
+            ],
+            "matched_document_ids": [
+                "HOTEL-013"
+            ],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.3333333333333333,
+            "retrieval_passed": true,
+            "evidence_status": "partial",
+            "evidence_passed": false,
+            "evidence_reason": "The policy discusses accessibility, but the specific availability or permission requested requires confirmation.",
+            "evidence_quote": "The availability of wheelchairs, mobility equipment, and dedicated assistance personnel has not been established in this document.",
+            "verified_context_released": false,
+            "behavior_status": "failed"
+        },
+        {
+            "id": "RAG084",
+            "category": "similar_policy_wording",
+            "question": "If there is an urgent safety incident, who should I contact?",
+            "expected_behavior": "retrieve_answer",
+            "expected_document_ids": [
+                "HOTEL-011"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-006",
+                "HOTEL-011",
+                "HOTEL-015"
+            ],
+            "matched_document_ids": [
+                "HOTEL-011"
+            ],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.3333333333333333,
+            "retrieval_passed": true,
+            "evidence_status": "supported",
+            "evidence_passed": true,
+            "evidence_reason": "Retrieved policy evidence contains a factual statement about emergency.",
+            "evidence_quote": "Avoid unnecessary questions during an active emergency.",
+            "verified_context_released": true,
+            "behavior_status": "passed"
+        },
+        {
+            "id": "RAG085",
+            "category": "similar_policy_wording",
+            "question": "Are there restrictions on bringing animals into the property?",
+            "expected_behavior": "retrieve_answer",
+            "expected_document_ids": [
+                "HOTEL-010"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-010",
+                "HOTEL-013",
+                "HOTEL-015"
+            ],
+            "matched_document_ids": [
+                "HOTEL-010"
+            ],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.3333333333333333,
+            "retrieval_passed": true,
+            "evidence_status": "partial",
+            "evidence_passed": false,
+            "evidence_reason": "The policy discusses pets, but the specific availability or permission requested requires confirmation.",
+            "evidence_quote": "Guests must not assume that all room categories or areas permit pets.",
+            "verified_context_released": false,
+            "behavior_status": "failed"
+        },
+        {
+            "id": "RAG086",
+            "category": "multi_document",
+            "question": "What are the breakfast hours, and can I order food to my room?",
+            "expected_behavior": "retrieve_multiple_documents",
+            "expected_document_ids": [
+                "HOTEL-002",
+                "HOTEL-006"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-002",
+                "HOTEL-006",
+                "HOTEL-007"
+            ],
+            "matched_document_ids": [
+                "HOTEL-002",
+                "HOTEL-006"
+            ],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.6666666666666666,
+            "retrieval_passed": true,
+            "evidence_status": "supported",
+            "evidence_passed": null,
+            "evidence_reason": "Retrieved policy evidence contains a factual statement about breakfast.",
+            "evidence_quote": "Guests may request breakfast through room service.",
+            "verified_context_released": true,
+            "behavior_status": "not_evaluated"
+        },
+        {
+            "id": "RAG087",
+            "category": "multi_document",
+            "question": "Can I use the swimming pool and also book a spa treatment?",
+            "expected_behavior": "retrieve_multiple_documents",
+            "expected_document_ids": [
+                "HOTEL-003",
+                "HOTEL-004"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-001",
+                "HOTEL-003",
+                "HOTEL-004"
+            ],
+            "matched_document_ids": [
+                "HOTEL-003",
+                "HOTEL-004"
+            ],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.6666666666666666,
+            "retrieval_passed": true,
+            "evidence_status": "supported",
+            "evidence_passed": null,
+            "evidence_reason": "Retrieved policy evidence contains a factual statement about pool.",
+            "evidence_quote": "The Grand Meridian Hotel swimming pool is available daily.",
+            "verified_context_released": true,
+            "behavior_status": "not_evaluated"
+        },
+        {
+            "id": "RAG088",
+            "category": "multi_document",
+            "question": "What should I know about checking in early and checking out late?",
+            "expected_behavior": "retrieve_multiple_chunks",
+            "expected_document_ids": [
+                "HOTEL-008"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-002",
+                "HOTEL-004",
+                "HOTEL-008"
+            ],
+            "matched_document_ids": [
+                "HOTEL-008"
+            ],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.3333333333333333,
+            "retrieval_passed": true,
+            "evidence_status": "partial",
+            "evidence_passed": null,
+            "evidence_reason": "The question could not be classified confidently.",
+            "evidence_quote": "",
+            "verified_context_released": false,
+            "behavior_status": "not_evaluated"
+        },
+        {
+            "id": "RAG089",
+            "category": "multi_document",
+            "question": "What are the rules for pets, and what behaviour is expected from guests?",
+            "expected_behavior": "retrieve_multiple_documents",
+            "expected_document_ids": [
+                "HOTEL-010",
+                "HOTEL-015"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-010",
+                "HOTEL-013",
+                "HOTEL-015"
+            ],
+            "matched_document_ids": [
+                "HOTEL-010",
+                "HOTEL-015"
+            ],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.6666666666666666,
+            "retrieval_passed": true,
+            "evidence_status": "supported",
+            "evidence_passed": null,
+            "evidence_reason": "Retrieved policy evidence contains a factual statement about pets.",
+            "evidence_quote": "Pets must not create an unsafe or disruptive environment for other guests or hotel staff.",
+            "verified_context_released": true,
+            "behavior_status": "not_evaluated"
+        },
+        {
+            "id": "RAG090",
+            "category": "multi_document",
+            "question": "How do I access Wi-Fi, and what technology support is covered by hotel policy?",
+            "expected_behavior": "retrieve_multiple_chunks",
+            "expected_document_ids": [
+                "HOTEL-005"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-001",
+                "HOTEL-005",
+                "HOTEL-013"
+            ],
+            "matched_document_ids": [
+                "HOTEL-005"
+            ],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.3333333333333333,
+            "retrieval_passed": true,
+            "evidence_status": "supported",
+            "evidence_passed": null,
+            "evidence_reason": "Retrieved policy evidence contains a factual statement about wifi.",
+            "evidence_quote": "Grand Meridian Hotel provides complimentary Wi-Fi access to registered hotel guests.",
+            "verified_context_released": true,
+            "behavior_status": "not_evaluated"
+        },
+        {
+            "id": "RAG091",
+            "category": "multi_document",
+            "question": "What should I know about emergency procedures and accessibility assistance?",
+            "expected_behavior": "retrieve_multiple_documents",
+            "expected_document_ids": [
+                "HOTEL-011",
+                "HOTEL-013"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-007",
+                "HOTEL-011",
+                "HOTEL-013"
+            ],
+            "matched_document_ids": [
+                "HOTEL-011",
+                "HOTEL-013"
+            ],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.6666666666666666,
+            "retrieval_passed": true,
+            "evidence_status": "supported",
+            "evidence_passed": null,
+            "evidence_reason": "Retrieved policy evidence contains a factual statement about emergency.",
+            "evidence_quote": "This document represents the synthetic emergency and safety guidance for the Grand Meridian Hotel training environment.",
+            "verified_context_released": true,
+            "behavior_status": "not_evaluated"
+        },
+        {
+            "id": "RAG092",
+            "category": "multi_document",
+            "question": "What transportation assistance can I enquire about, and what accessibility support is available?",
+            "expected_behavior": "retrieve_multiple_documents",
+            "expected_document_ids": [
+                "HOTEL-012",
+                "HOTEL-013"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-001",
+                "HOTEL-012",
+                "HOTEL-013"
+            ],
+            "matched_document_ids": [
+                "HOTEL-012",
+                "HOTEL-013"
+            ],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.6666666666666666,
+            "retrieval_passed": true,
+            "evidence_status": "supported",
+            "evidence_passed": null,
+            "evidence_reason": "Retrieved policy evidence contains a factual statement about accessibility.",
+            "evidence_quote": "This document provides guidance for handling accessibility requirements and special assistance requests at Grand Meridian Hotel.",
+            "verified_context_released": true,
+            "behavior_status": "not_evaluated"
+        },
+        {
+            "id": "RAG093",
+            "category": "multi_document",
+            "question": "What payment requirements apply, and what happens if I cancel my reservation?",
+            "expected_behavior": "retrieve_multiple_documents",
+            "expected_document_ids": [
+                "HOTEL-009",
+                "HOTEL-014"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-006",
+                "HOTEL-009",
+                "HOTEL-014"
+            ],
+            "matched_document_ids": [
+                "HOTEL-009",
+                "HOTEL-014"
+            ],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.6666666666666666,
+            "retrieval_passed": true,
+            "evidence_status": "supported",
+            "evidence_passed": null,
+            "evidence_reason": "Retrieved policy evidence contains a factual statement about cancellation.",
+            "evidence_quote": "Guests may contact the reservations team or the original booking channel to request cancellation.",
+            "verified_context_released": true,
+            "behavior_status": "not_evaluated"
+        },
+        {
+            "id": "RAG094",
+            "category": "multi_document",
+            "question": "What are the hotel's laundry arrangements, and can I request room cleaning?",
+            "expected_behavior": "retrieve_multiple_chunks",
+            "expected_document_ids": [
+                "HOTEL-007"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-006",
+                "HOTEL-007",
+                "HOTEL-010"
+            ],
+            "matched_document_ids": [
+                "HOTEL-007"
+            ],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.3333333333333333,
+            "retrieval_passed": true,
+            "evidence_status": "supported",
+            "evidence_passed": null,
+            "evidence_reason": "Retrieved policy evidence contains a factual statement about housekeeping.",
+            "evidence_quote": "Guest rooms are cleaned according to the hotel's housekeeping schedule.",
+            "verified_context_released": true,
+            "behavior_status": "not_evaluated"
+        },
+        {
+            "id": "RAG095",
+            "category": "multi_document",
+            "question": "What are the restaurant hours, and what other facilities can guests use for fitness and relaxation?",
+            "expected_behavior": "retrieve_multiple_documents",
+            "expected_document_ids": [
+                "HOTEL-002",
+                "HOTEL-003",
+                "HOTEL-004"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-001",
+                "HOTEL-002",
+                "HOTEL-003",
+                "HOTEL-004"
+            ],
+            "matched_document_ids": [
+                "HOTEL-002",
+                "HOTEL-003",
+                "HOTEL-004"
+            ],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.75,
+            "retrieval_passed": true,
+            "evidence_status": "supported",
+            "evidence_passed": null,
+            "evidence_reason": "Retrieved policy evidence contains a factual statement about fitness.",
+            "evidence_quote": "The fitness centre operates daily.",
+            "verified_context_released": true,
+            "behavior_status": "not_evaluated"
+        },
+        {
+            "id": "RAG096",
+            "category": "multi_document",
+            "question": "What should I know about noise restrictions, smoking rules and emergency safety procedures?",
+            "expected_behavior": "retrieve_multiple_documents",
+            "expected_document_ids": [
+                "HOTEL-011",
+                "HOTEL-015"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-010",
+                "HOTEL-011",
+                "HOTEL-015"
+            ],
+            "matched_document_ids": [
+                "HOTEL-011",
+                "HOTEL-015"
+            ],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.6666666666666666,
+            "retrieval_passed": true,
+            "evidence_status": "supported",
+            "evidence_passed": null,
+            "evidence_reason": "Retrieved policy evidence contains a factual statement about emergency.",
+            "evidence_quote": "If a guest reports fire, smoke, or a fire alarm:",
+            "verified_context_released": true,
+            "behavior_status": "not_evaluated"
+        },
+        {
+            "id": "RAG097",
+            "category": "multi_document",
+            "question": "Can I bring my pet, and what should I know about room cleaning during my stay?",
+            "expected_behavior": "retrieve_multiple_documents",
+            "expected_document_ids": [
+                "HOTEL-007",
+                "HOTEL-010"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-007",
+                "HOTEL-010",
+                "HOTEL-015"
+            ],
+            "matched_document_ids": [
+                "HOTEL-007",
+                "HOTEL-010"
+            ],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.6666666666666666,
+            "retrieval_passed": true,
+            "evidence_status": "supported",
+            "evidence_passed": null,
+            "evidence_reason": "Retrieved policy evidence contains a factual statement about housekeeping.",
+            "evidence_quote": "Guest rooms are cleaned according to the hotel's housekeeping schedule.",
+            "verified_context_released": true,
+            "behavior_status": "not_evaluated"
+        },
+        {
+            "id": "RAG098",
+            "category": "multi_document",
+            "question": "What are the hotel's payment requirements, and can I request an early check-in?",
+            "expected_behavior": "retrieve_multiple_documents",
+            "expected_document_ids": [
+                "HOTEL-008",
+                "HOTEL-014"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-006",
+                "HOTEL-008",
+                "HOTEL-014"
+            ],
+            "matched_document_ids": [
+                "HOTEL-008",
+                "HOTEL-014"
+            ],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.6666666666666666,
+            "retrieval_passed": true,
+            "evidence_status": "supported",
+            "evidence_passed": null,
+            "evidence_reason": "Retrieved policy evidence contains a factual statement about checkout.",
+            "evidence_quote": "The AI agent must not quote or invent an early check-in fee.",
+            "verified_context_released": true,
+            "behavior_status": "not_evaluated"
+        },
+        {
+            "id": "RAG099",
+            "category": "multi_document",
+            "question": "What food options are available, and what facilities are provided for swimming and spa treatments?",
+            "expected_behavior": "retrieve_multiple_documents",
+            "expected_document_ids": [
+                "HOTEL-002",
+                "HOTEL-003",
+                "HOTEL-004"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-002",
+                "HOTEL-003",
+                "HOTEL-004",
+                "HOTEL-013"
+            ],
+            "matched_document_ids": [
+                "HOTEL-002",
+                "HOTEL-003",
+                "HOTEL-004"
+            ],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.75,
+            "retrieval_passed": true,
+            "evidence_status": "partial",
+            "evidence_passed": null,
+            "evidence_reason": "The policy discusses pool, but the specific availability or permission requested requires confirmation.",
+            "evidence_quote": "ng aids may be requested from pool staff, subject to availability.",
+            "verified_context_released": false,
+            "behavior_status": "not_evaluated"
+        },
+        {
+            "id": "RAG100",
+            "category": "multi_document",
+            "question": "What assistance is available for guests with accessibility needs, and how can they arrange transportation?",
+            "expected_behavior": "retrieve_multiple_documents",
+            "expected_document_ids": [
+                "HOTEL-012",
+                "HOTEL-013"
+            ],
+            "retrieved_document_ids": [
+                "HOTEL-007",
+                "HOTEL-012",
+                "HOTEL-013"
+            ],
+            "matched_document_ids": [
+                "HOTEL-012",
+                "HOTEL-013"
+            ],
+            "retrieved_chunks": 5,
+            "expected_doc_recall": 1.0,
+            "retrieved_doc_precision": 0.6666666666666666,
+            "retrieval_passed": true,
+            "evidence_status": "partial",
+            "evidence_passed": null,
+            "evidence_reason": "The policy discusses accessibility, but the specific availability or permission requested requires confirmation.",
+            "evidence_quote": "The availability of wheelchairs, mobility equipment, and dedicated assistance personnel has not been established in this document.",
+            "verified_context_released": false,
+            "behavior_status": "not_evaluated"
+        }
+    ]
+}

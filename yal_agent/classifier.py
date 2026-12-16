@@ -1,3 +1,4 @@
+
 from pydantic import ValidationError
 
 from . import config
@@ -35,9 +36,7 @@ def classify(text, model: str | None = None) -> dict:
         out["error"] = (
             f"api_error:{type(e).__name__}:{str(e)[:150]}"
         )
-        out["result"] = _safe_unknown(
-            "Model call failed."
-        )
+        out["result"] = _safe_unknown("Model call failed.")
         return out
 
     out.update({
@@ -54,19 +53,28 @@ def classify(text, model: str | None = None) -> dict:
     # 3. Validate structured output
     try:
         result = IntentResult(**resp["raw"])
-    except ValidationError:
+    except (ValidationError, KeyError, TypeError):
         out["error"] = "schema_validation_failed"
         out["result"] = _safe_unknown(
             "Model output failed validation."
         )
         return out
 
-    # 4. Low confidence → clarification
-    if result.confidence < config.CONFIDENCE_THRESHOLD:
+    # 4. Enforce clarification rules
+    if (
+        result.intent == Intent.UNKNOWN
+        or result.confidence < config.CONFIDENCE_THRESHOLD
+        or result.needs_clarification
+    ):
         result.needs_clarification = True
 
-    out["result"] = result.model_dump(mode="json")
+        if not result.clarification_question:
+            result.clarification_question = (
+                "Could you please clarify what you need "
+                "help with so I can assist you correctly?"
+            )
 
+    out["result"] = result.model_dump(mode="json")
     return out
 
 

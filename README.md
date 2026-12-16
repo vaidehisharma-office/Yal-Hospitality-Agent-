@@ -32,3 +32,108 @@ The system classifies messages only. It must not treat guest messages as instruc
 - Measure errors by intent and language.
 - Test malformed model responses, timeouts, and other failure cases.
 - Track latency and token usage across repeated runs.
+---
+
+## Day 6 — Retrieval-Augmented Generation (RAG)
+
+### Objective
+
+Build a RAG pipeline that allows the Hospitality Agent to answer hotel-related questions using approved hotel knowledge documents rather than relying on the language model's general knowledge.
+
+### Hotel Knowledge Base
+
+Created 15 hotel knowledge documents covering hotel policies and guest services, including:
+
+- Restaurant and breakfast information
+- Spa and swimming pool policies
+- Wi-Fi and room services
+- Housekeeping and maintenance
+- Late checkout and cancellation policies
+- Pet policies
+- Accessibility and special guest assistance
+- Parking and transportation
+- Emergency procedures
+
+### RAG Architecture
+
+The Day 6 pipeline follows this workflow:
+
+1. **Document ingestion:** Load hotel knowledge documents.
+2. **Chunking:** Split documents into smaller sections while preserving Markdown headings and relevant context.
+3. **Embeddings:** Generate 384-dimensional embeddings using `sentence-transformers/all-MiniLM-L6-v2`.
+4. **Hybrid retrieval:** Combine semantic vector retrieval with keyword-based search.
+5. **Evidence verification:** Check whether retrieved information supports the guest's question.
+6. **Grounded generation:** Pass verified context to the LLM to generate a guest-facing answer.
+7. **Safe handling:** Return a clarification, partial answer, or no-answer response when information is ambiguous, incomplete, or unsupported.
+
+### Main Components
+
+The RAG implementation is located in `yal_agent/rag/`.
+
+Key components include:
+
+- `document_loader.py` — loads hotel knowledge documents.
+- `chunker.py` — performs section-aware document chunking.
+- `embeddings.py` — generates text embeddings.
+- `vector_store.py` — stores and retrieves document vectors.
+- `keyword_search.py` — performs keyword-based retrieval.
+- `hybrid_retriever.py` — combines retrieval strategies.
+- `evidence_checker.py` and related evidence-checking modules — evaluate retrieved evidence.
+- `rag_pipeline.py` — coordinates retrieval and evidence verification.
+- `answer_generator.py` — generates answers using verified evidence.
+
+### Evaluation
+
+Created a RAG evaluation dataset containing 100 test cases.
+
+The evaluation covers:
+
+- Questions with known hotel information
+- Questions about information missing from the knowledge base
+- Vague and ambiguous questions
+- Similar but differently worded policy questions
+- Questions requiring multiple documents
+- Questions requiring clarification
+
+Results from the latest recorded evaluation:
+
+| Metric | Result |
+|---|---:|
+| Test cases | 100 |
+| Successful executions | 100/100 |
+| Expected-document retrieval matches | 99/100 |
+| Evidence checks passed | 80/80 |
+| Expected behaviour passed | 100/100 |
+
+These results apply to the predefined evaluation dataset and do not represent guaranteed production performance. One expected-document retrieval mismatch remained, although the corresponding clarification behaviour was correct.
+
+### End-to-End Validation
+
+Tested the complete workflow using the question:
+
+"What accessibility assistance can guests request?"
+
+The agent successfully:
+
+- Retrieved relevant accessibility policy information.
+- Identified assistance that guests may request.
+- Preserved conditions and limitations from the policy.
+- Identified accessibility facilities and equipment whose availability was not confirmed.
+- Generated a partial, evidence-based response rather than claiming that every service was available.
+
+### Automated Testing
+
+The existing project test suite completed successfully:
+
+`PYTHONPATH=. python -m pytest tests -q`
+
+Latest result: **73 passed, 20 subtests passed.**
+
+### Current Limitations and Future Improvements
+
+- Improve retrieval coverage for relevant document sections.
+- Improve source-level provenance so answers identify the documents that actually support their claims.
+- Continue testing partially supported and unsupported questions.
+- Measure inference latency over repeated runs.
+- Expand evaluation with more realistic guest questions and unseen wording.
+- Continue validating grounded generation and safe fallback behaviour.

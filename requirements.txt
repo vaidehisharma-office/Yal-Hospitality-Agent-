@@ -4,3 +4,5 @@ pydantic
 fastapi
 uvicorn
 httpx
+sentence-transformers==6.3.0
+scikit-learn==1.9.1
