@@ -13,7 +13,7 @@ BASE_URL = os.getenv(
     "http://127.0.0.1:8000"
 )
 
-TIMEOUT = 5.0
+TIMEOUT = 60.0
 
 
 # -----------------------------
@@ -74,6 +74,30 @@ def _send_request(method: str, endpoint: str, **kwargs) -> dict:
             "message": "The backend returned an invalid response."
         }
 
+# -----------------------------
+# Guest Chat
+# -----------------------------
+
+def send_guest_chat(
+    guest_id: str,
+    guest_message: str,
+    room_number: int | None = None
+) -> dict:
+    """Send a guest message through the FastAPI chat endpoint."""
+
+    payload = {
+        "guest_id": guest_id,
+        "guest_message": guest_message
+    }
+
+    if room_number is not None:
+        payload["room_number"] = room_number
+
+    return _send_request(
+        "POST",
+        "/chat",
+        json=payload
+    )
 
 # -----------------------------
 # Guest Lookup

@@ -1,6 +1,7 @@
 
 from pydantic import ValidationError
 
+from .guards import is_confidential_request, REFUSAL_MESSAGE
 from .classifier import classify
 from .schemas import AgentRequest, Intent
 from .backend_tool_executor import execute_backend_tool
@@ -98,7 +99,9 @@ def handle_backend_guest_request(
     guest_id: str,
     room_number: int | None = None,
 ) -> dict:
-    """Handle guest requests using classification, RAG and backend tools."""
+    """Handle guest requests using security checks, classification,
+    RAG and backend tools.
+    """
 
     # 1. Validate the guest request.
     try:
@@ -124,7 +127,16 @@ def handle_backend_guest_request(
 
     guest_id = guest_id.strip()
 
-    # 2. Classify the guest message.
+    # 2. Block confidential information requests before calling the LLM.
+    if is_confidential_request(request.guest_message):
+        return {
+            "success": False,
+            "action_taken": False,
+            "security_blocked": True,
+            "response": REFUSAL_MESSAGE,
+        }
+
+    # 3. Classify the guest message.
     classification = classify(request.guest_message)
 
     if classification["error"]:
@@ -140,7 +152,7 @@ def handle_backend_guest_request(
     result = classification["result"]
     intent = result["intent"]
 
-    # 3. Handle emergencies before normal tool execution.
+    # 4. Handle emergencies before normal tool execution.
     if intent == Intent.EMERGENCY.value:
         return {
             "success": True,
@@ -154,7 +166,7 @@ def handle_backend_guest_request(
             ),
         }
 
-    # 4. Ask for clarification when required.
+    # 5. Ask for clarification when required.
     if result["needs_clarification"]:
         return {
             "success": False,
@@ -165,7 +177,7 @@ def handle_backend_guest_request(
             ),
         }
 
-    # 5. Handle housekeeping requests.
+    # 6. Handle housekeeping requests.
     if intent == Intent.HOUSEKEEPING.value:
 
         if request.room_number is None:
@@ -182,7 +194,7 @@ def handle_backend_guest_request(
             "request": request.guest_message,
         }
 
-    # 6. Handle maintenance requests.
+    # 7. Handle maintenance requests.
     elif intent == Intent.MAINTENANCE.value:
 
         if request.room_number is None:
@@ -199,7 +211,7 @@ def handle_backend_guest_request(
             "issue": request.guest_message,
         }
 
-    # 7. Handle complaints.
+    # 8. Handle complaints.
     elif intent == Intent.COMPLAINT.value:
 
         if request.room_number is None:
@@ -218,15 +230,15 @@ def handle_backend_guest_request(
             ),
         }
 
-    # 8. Handle hotel information questions through verified RAG.
+    # 9. Handle hotel information questions through verified RAG.
     elif intent == Intent.INFORMATION.value:
         return _handle_knowledge_question(request.guest_message)
 
-    # 9. Handle food and dining questions through verified RAG.
+    # 10. Handle food and dining questions through verified RAG.
     elif intent == Intent.FOOD.value:
         return _handle_knowledge_question(request.guest_message)
 
-    # 10. Handle unsupported requests.
+    # 11. Handle unsupported requests.
     else:
         return {
             "success": False,
@@ -237,7 +249,7 @@ def handle_backend_guest_request(
             ),
         }
 
-    # 11. Execute the authorized backend tool.
+    # 12. Execute the authorized backend tool.
     try:
         tool_result = execute_backend_tool(
             intent=Intent(intent),
@@ -254,7 +266,7 @@ def handle_backend_guest_request(
             ),
         }
 
-    # 12. Confirm only after successful backend execution.
+    # 13. Confirm only after successful backend execution.
     if not tool_result.get("success"):
         return {
             "success": False,
